@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1184 784" width="1184" height="784" role="img" aria-labelledby="title desc">
+  <title id="title">NOVA PLAYER 播放界面</title>
+  <desc id="desc">深蓝赛博风格的 NOVA PLAYER 正在播放 HEVC 10-bit 视频，显示进度条、播放控制与音量。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#060f1c"/>
+      <stop offset="1" stop-color="#040a13"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#07140f"/>
+      <stop offset=".48" stop-color="#0d251b"/>
+      <stop offset="1" stop-color="#1a3723"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#567f24"/>
+      <stop offset=".55" stop-color="#90b637"/>
+      <stop offset="1" stop-color="#c8d754"/>
+    </linearGradient>
+    <linearGradient id="hillGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#dbe86a" stop-opacity=".1"/>
+      <stop offset=".45" stop-color="#e4ed72" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#6f9c2d" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b2864d"/>
+      <stop offset=".55" stop-color="#775733"/>
+      <stop offset="1" stop-color="#40301f"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx=".52" cy=".62" r=".55">
+      <stop offset="0" stop-color="#e7ef78" stop-opacity=".34"/>
+      <stop offset=".5" stop-color="#8ab63b" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#0a1d14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blueGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#43e6f2" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#43e6f2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#43e6f2"/>
+      <stop offset="1" stop-color="#86f5ff"/>
+    </linearGradient>
+    <linearGradient id="vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#02060a" stop-opacity=".5"/>
+      <stop offset=".2" stop-color="#02060a" stop-opacity="0"/>
+      <stop offset=".82" stop-color="#02060a" stop-opacity="0"/>
+      <stop offset="1" stop-color="#02060a" stop-opacity=".55"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="soft8" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="cyanGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="videoClip">
+      <rect x="132" y="72" width="920" height="518"/>
+    </clipPath>
+  </defs>
+
+  <!-- 应用背景 -->
+  <rect width="1184" height="784" rx="16" fill="url(#bg)"/>
+  <rect x="0.5" y="0.5" width="1183" height="783" rx="15.5" fill="none" stroke="#123247"/>
+
+  <!-- 顶栏 -->
+  <rect x="0" y="0" width="1184" height="64" rx="16" fill="#060f1c"/>
+  <rect x="0" y="63" width="1184" height="1" fill="#0e2a3e"/>
+  <g transform="translate(26 13)">
+    <path d="M19 1.8 34.4 10.6v17.6L19 37 3.6 28.2V10.6Z" fill="none" stroke="#43e6f2" stroke-width="2.2"/>
+    <path d="M15.2 11.7 26 19l-10.8 7.3Z" fill="#86f5ff"/>
+    <circle cx="19" cy="19" r="16" fill="none" stroke="#43e6f2" stroke-opacity=".18" stroke-width="6"/>
+  </g>
+  <text x="80" y="32" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" font-weight="700" letter-spacing="2.4" fill="#eaf8ff">NOVA <tspan fill="#43e6f2">PLAYER</tspan></text>
+  <text x="80" y="47" font-family="Consolas, monospace" font-size="8.5" letter-spacing="1.7" fill="#5e7f96">LOCAL MEDIA DECK / LIBVLC CORE</text>
+
+  <g transform="translate(962 16)">
+    <rect width="190" height="36" rx="18" fill="#071a2a" stroke="#2d7189"/>
+    <path d="M22 12h13l4 5-4 5H22V12Zm0 3h13m-13 4h13" fill="none" stroke="#86f5ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(2 1)"/>
+    <text x="54" y="23" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#d9f8fd">打开视频</text>
+  </g>
+
+  <!-- 视频容器 -->
+  <rect x="12" y="70" width="1160" height="522" rx="6" fill="#01050a"/>
+  <g clip-path="url(#videoClip)">
+    <rect x="132" y="72" width="920" height="518" fill="url(#sky)"/>
+
+    <!-- 远景森林 -->
+    <path d="M132 300 C180 245 222 270 262 225 C300 182 338 215 380 170 C425 125 470 155 520 128 C575 98 625 138 680 115 C742 90 790 128 850 105 C910 82 970 118 1052 95 L1052 360 L132 360 Z" fill="#0a2118" opacity=".85"/>
+    <g opacity=".55" fill="#1e4d37">
+      <circle cx="190" cy="250" r="78"/><circle cx="300" cy="210" r="92"/><circle cx="420" cy="180" r="110"/>
+      <circle cx="570" cy="170" r="120"/><circle cx="720" cy="180" r="112"/><circle cx="880" cy="165" r="120"/><circle cx="1010" cy="190" r="95"/>
+    </g>
+
+    <!-- 右侧蓝色荧光 -->
+    <circle cx="920" cy="360" r="180" fill="url(#blueGlow)" opacity=".7"/>
+    <g fill="#43e6f2" opacity=".55" filter="url(#soft8)">
+      <circle cx="860" cy="390" r="4"/><circle cx="892" cy="352" r="3"/><circle cx="948" cy="375" r="5"/><circle cx="986" cy="330" r="3"/><circle cx="925" cy="310" r="3"/><circle cx="1010" cy="390" r="4"/><circle cx="875" cy="425" r="3"/>
+    </g>
+    <g fill="#86f5ff" opacity=".75">
+      <circle cx="864" cy="388" r="1.6"/><circle cx="894" cy="350" r="1.3"/><circle cx="950" cy="372" r="1.8"/><circle cx="987" cy="328" r="1.2"/><circle cx="927" cy="308" r="1.2"/><circle cx="1008" cy="388" r="1.5"/>
+    </g>
+
+    <!-- 树冠 -->
+    <g>
+      <ellipse cx="470" cy="140" rx="210" ry="92" fill="#123322"/>
+      <ellipse cx="640" cy="128" rx="200" ry="98" fill="#0f2c1e"/>
+      <circle cx="310" cy="190" r="78" fill="#16412c"/>
+      <circle cx="395" cy="128" r="92" fill="#1a4a32"/>
+      <circle cx="500" cy="92" r="86" fill="#1d5237"/>
+      <circle cx="615" cy="82" r="92" fill="#184831"/>
+      <circle cx="735" cy="120" r="86" fill="#17442e"/>
+      <circle cx="830" cy="190" r="76" fill="#133a28"/>
+      <circle cx="250" cy="245" r="52" fill="#123723"/>
+      <circle cx="895" cy="235" r="55" fill="#113422"/>
+      <g fill="#2c7148" opacity=".75">
+        <circle cx="360" cy="130" r="36"/><circle cx="452" cy="92" r="40"/><circle cx="560" cy="72" r="38"/>
+        <circle cx="665" cy="78" r="40"/><circle cx="768" cy="126" r="36"/><circle cx="835" cy="192" r="30"/>
+      </g>
+      <g fill="#49a56b" opacity=".35">
+        <circle cx="390" cy="104" r="22"/><circle cx="490" cy="68" r="24"/><circle cx="598" cy="54" r="22"/><circle cx="705" cy="82" r="24"/><circle cx="790" cy="144" r="20"/>
+      </g>
+      <g fill="#43e6f2" opacity=".28">
+        <circle cx="760" cy="170" r="3"/><circle cx="800" cy="205" r="2"/><circle cx="842" cy="156" r="2.5"/><circle cx="876" cy="210" r="2"/><circle cx="728" cy="135" r="2"/>
+      </g>
+    </g>
+
+    <!-- 树干与枝杈 -->
+    <g stroke-linecap="round" fill="none">
+      <path d="M555 478 C540 402 566 332 548 258 C540 226 522 205 498 188" stroke="#694a2c" stroke-width="22"/>
+      <path d="M552 476 C538 405 562 330 545 260 C538 230 520 210 500 192" stroke="#b1854d" stroke-width="7" opacity=".55"/>
+      <path d="M566 465 C590 395 622 330 660 275" stroke="#5d4228" stroke-width="14"/>
+      <path d="M574 440 C610 380 660 340 705 305" stroke="#4a3521" stroke-width="9"/>
+      <path d="M556 330 C520 305 490 280 462 245" stroke="#5a4027" stroke-width="10"/>
+    </g>
+
+    <!-- 阳光与草地 -->
+    <ellipse cx="590" cy="500" rx="420" ry="180" fill="url(#sunGlow)"/>
+    <path d="M132 590 L132 544 C220 520 292 480 396 472 C478 466 534 492 590 505 C650 518 720 470 822 452 C906 438 980 462 1052 488 L1052 590 Z" fill="url(#hill)"/>
+    <path d="M132 590 L132 552 C230 528 304 492 402 486 C470 482 530 502 590 518 C640 530 694 494 762 474 C638 494 548 470 432 484 C312 498 232 528 132 552 Z" fill="#d9e466" opacity=".22"/>
+    <path d="M180 590 C320 548 470 532 640 530 C790 528 930 540 1052 570 L1052 590 Z" fill="url(#hillGlow)" opacity=".55"/>
+    <g fill="#516b28" opacity=".65">
+      <ellipse cx="306" cy="522" rx="40" ry="18"/><ellipse cx="388" cy="548" rx="58" ry="16"/><ellipse cx="512" cy="556" rx="46" ry="14"/>
+    </g>
+    <g fill="#e9f27d" opacity=".38">
+      <path d="M240 558 l3-18 3 18Z"/><path d="M296 566 l3-22 3 22Z"/><path d="M338 556 l2-15 2 15Z"/><path d="M410 574 l3-20 3 20Z"/><path d="M470 572 l3-16 3 16Z"/><path d="M610 578 l3-18 3 18Z"/><path d="M900 548 l3-18 3 18Z"/><path d="M952 556 l2-14 2 14Z"/>
+    </g>
+
+    <!-- 洞口与石块 -->
+    <ellipse cx="652" cy="512" rx="58" ry="40" fill="#03100b"/>
+    <ellipse cx="654" cy="524" rx="50" ry="26" fill="#010705"/>
+    <ellipse cx="652" cy="502" rx="56" ry="34" fill="none" stroke="#79a23a" stroke-width="3" opacity=".45"/>
+    <g>
+      <ellipse cx="420" cy="522" rx="44" ry="22" fill="#5b6f46"/>
+      <ellipse cx="412" cy="514" rx="28" ry="12" fill="#8a9c6c" opacity=".65"/>
+      <ellipse cx="500" cy="530" rx="20" ry="10" fill="#425737"/>
+      <ellipse cx="884" cy="506" rx="40" ry="22" fill="#4b6148"/>
+      <ellipse cx="876" cy="497" rx="25" ry="11" fill="#81996f" opacity=".55"/>
+      <ellipse cx="940" cy="524" rx="30" ry="16" fill="#344b3a"/>
+    </g>
+
+    <!-- 草叶前景 -->
+    <g stroke="#d6e15e" stroke-width="2" stroke-linecap="round" opacity=".55" fill="none">
+      <path d="M360 590 q8-24 22-36"/><path d="M420 590 q-4-20 8-34"/><path d="M700 590 q10-22 24-32"/><path d="M760 590 q-6-20 6-36"/><path d="M980 590 q8-18 20-28"/>
+    </g>
+    <rect x="132" y="72" width="920" height="518" fill="url(#vignette)"/>
+  </g>
+  <rect x="12" y="70" width="1160" height="522" rx="6" fill="none" stroke="#0d2638"/>
+
+  <!-- 控制栏 -->
+  <rect x="0" y="596" width="1184" height="188" fill="#050b14"/>
+  <line x1="0" y1="596" x2="1184" y2="596" stroke="#0c2335"/>
+
+  <!-- 进度条 -->
+  <rect x="70" y="644" width="1044" height="3" rx="1.5" fill="#12364b"/>
+  <rect x="70" y="644" width="214" height="3" rx="1.5" fill="url(#cyan)" filter="url(#cyanGlow)"/>
+  <circle cx="284" cy="645.5" r="6.5" fill="#86f5ff" filter="url(#cyanGlow)"/>
+  <circle cx="284" cy="645.5" r="2.5" fill="#ffffff"/>
+  <text x="70" y="631" font-family="Consolas, monospace" font-size="11" fill="#8fc4d8">00:02</text>
+  <text x="1114" y="631" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#5d7c93">00:10</text>
+
+  <!-- 文件信息 -->
+  <text x="70" y="698" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" font-weight="600" fill="#eefaff">hevc_bbb_1080_5mb.mp4</text>
+  <circle cx="73" cy="718" r="3" fill="#43e6f2"/>
+  <text x="84" y="722" font-family="Microsoft YaHei, Segoe UI, sans-serif" font-size="11" letter-spacing="1" fill="#65d9e8">正在播放</text>
+
+  <!-- 主控制按钮 -->
+  <g transform="translate(592 705)">
+    <circle r="29" fill="#43e6f2" filter="url(#cyanGlow)" opacity=".9"/>
+    <circle r="27" fill="#43e6f2"/>
+    <rect x="-8" y="-10" width="5.5" height="20" rx="1.5" fill="#04212c"/>
+    <rect x="2.5" y="-10" width="5.5" height="20" rx="1.5" fill="#04212c"/>
+  </g>
+  <g transform="translate(654 705)">
+    <circle r="16" fill="#091a2a" stroke="#27516a"/>
+    <rect x="-4.5" y="-4.5" width="9" height="9" rx="1.5" fill="#9dc3d7"/>
+  </g>
+
+  <!-- 音量 -->
+  <g transform="translate(962 705)" fill="none" stroke="#8db8cc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-10 -4h4l6-4v16l-6-4h-4Z" fill="#8db8cc" stroke="none"/>
+    <path d="M3 -4.5c2 2.7 2 6.3 0 9"/>
+    <path d="M7 -7.5c3.8 4.4 3.8 10.6 0 15"/>
+  </g>
+  <rect x="996" y="703.5" width="104" height="3" rx="1.5" fill="#12364b"/>
+  <rect x="996" y="703.5" width="83" height="3" rx="1.5" fill="url(#cyan)"/>
+  <circle cx="1079" cy="705" r="5.5" fill="#86f5ff" filter="url(#cyanGlow)"/>
+  <text x="1112" y="709" font-family="Consolas, monospace" font-size="11" fill="#7fa8bd">80%</text>
+
+  <!-- 全屏 -->
+  <g transform="translate(1150 705)" fill="none" stroke="#8db8cc" stroke-width="1.6" stroke-linecap="round">
+    <path d="M-8 -3v-5h5M8 -3v-5H3M-8 3v5h5M8 3v5H3"/>
+  </g>
+</svg>
