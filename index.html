@@ -844,6 +844,94 @@
     .history-note { margin-top: 16px; }
 
     /* ============================================================
+       7.6 问题反馈
+       ============================================================ */
+    .feedback-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(24px, 4vw, 48px);
+      padding: clamp(24px, 4vw, 42px);
+      border: 1px solid rgba(67, 230, 242, 0.24);
+      border-radius: 24px;
+      background:
+        radial-gradient(560px 240px at 0% 0%, rgba(67, 230, 242, 0.11), transparent 70%),
+        radial-gradient(460px 220px at 100% 100%, rgba(43, 140, 255, 0.12), transparent 70%),
+        linear-gradient(150deg, rgba(9, 24, 41, 0.9), rgba(4, 12, 23, 0.88));
+      box-shadow: 0 34px 80px -52px rgba(0, 0, 0, 0.95), 0 0 70px -46px rgba(67, 230, 242, 0.45);
+    }
+    .feedback-copy .section-title { margin-bottom: 14px; }
+    .feedback-copy .section-lead { margin-bottom: 20px; }
+    .feedback-copy .section-lead a,
+    .feedback-mail a { color: var(--cyan-bright); border-bottom: 1px solid rgba(67, 230, 242, 0.35); }
+    .feedback-points {
+      display: grid;
+      gap: 10px;
+      margin: 0 0 22px;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 13.6px;
+      line-height: 1.75;
+    }
+    .feedback-points li { display: flex; align-items: flex-start; gap: 9px; }
+    .feedback-points li::before {
+      content: "";
+      flex: 0 0 7px;
+      width: 7px;
+      height: 7px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px rgba(67, 230, 242, 0.75);
+    }
+    .feedback-mail {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      padding: 12px 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(3, 10, 19, 0.55);
+      color: var(--muted-2);
+      font-size: 12.5px;
+    }
+    .feedback-mail strong { color: #d8eef7; font-weight: 600; }
+
+    .feedback-form { display: grid; gap: 15px; align-content: start; }
+    .feedback-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .feedback-field { display: grid; gap: 7px; color: #cfe8f3; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; }
+    .feedback-field .optional { color: var(--muted-2); font-size: 11.5px; font-weight: 400; margin-left: 4px; }
+    .feedback-field .required { color: var(--cyan); font-size: 11.5px; font-weight: 500; margin-left: 4px; }
+    .feedback-form input,
+    .feedback-form select,
+    .feedback-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: rgba(3, 10, 19, 0.72);
+      color: var(--text);
+      font: 400 14px/1.6 var(--font-body);
+      outline: none;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .feedback-form select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--cyan) 50%), linear-gradient(135deg, var(--cyan) 50%, transparent 50%); background-position: calc(100% - 19px) 55%, calc(100% - 14px) 55%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 36px; cursor: pointer; }
+    .feedback-form option { background: #071321; color: var(--text); }
+    .feedback-form textarea { min-height: 132px; resize: vertical; }
+    .feedback-form input::placeholder,
+    .feedback-form textarea::placeholder { color: var(--muted-2); }
+    .feedback-form input:focus,
+    .feedback-form select:focus,
+    .feedback-form textarea:focus { border-color: var(--line-strong); background-color: rgba(5, 15, 27, 0.92); box-shadow: 0 0 0 3px rgba(67, 230, 242, 0.12); }
+    .feedback-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2px; }
+    .feedback-actions .btn { min-height: 44px; padding-inline: 20px; font-size: 13.5px; }
+    .feedback-hint { margin: 0; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; background: rgba(3, 10, 19, 0.48); color: var(--muted-2); font-size: 12.3px; line-height: 1.7; }
+    .feedback-hint.ok { border-color: rgba(103, 240, 200, 0.35); color: #8cebcf; }
+    .feedback-hint.warn { border-color: rgba(255, 140, 152, 0.35); color: #ff9ba6; }
+    .feedback-hint a { color: var(--cyan-bright); border-bottom: 1px solid rgba(67, 230, 242, 0.35); }
+
+    /* ============================================================
        8. 常见问题
        ============================================================ */
     .faq-grid {
@@ -1048,6 +1136,7 @@
       .download-card { grid-template-columns: 1fr; }
       .download-side { border-left: 0; border-top: 1px solid var(--line); }
       .history-columns { grid-template-columns: 1fr; }
+      .feedback-shell { grid-template-columns: 1fr; }
       .faq-grid { grid-template-columns: 1fr; gap: 30px; }
       .faq-intro { position: static; }
     }
@@ -1115,6 +1204,10 @@
       .download-actions .btn { width: 100%; }
       .history-actions { width: 100%; display: grid; grid-template-columns: 1fr; }
       .history-actions .btn { width: 100%; }
+      .feedback-shell { padding: 22px 18px; border-radius: 18px; }
+      .feedback-row { grid-template-columns: 1fr; }
+      .feedback-actions { display: grid; grid-template-columns: 1fr; }
+      .feedback-actions .btn { width: 100%; }
       .cta-band { padding: 30px 22px; }
       .cta-actions { width: 100%; display: grid; grid-template-columns: 1fr; }
       .cta-actions .btn { width: 100%; }
@@ -1160,6 +1253,7 @@
         <li><a href="#download">下载</a></li>
         <li><a href="#history">历史安装包</a></li>
         <li><a href="#faq">常见问题</a></li>
+        <li><a href="#feedback">问题反馈</a></li>
         <li><a href="https://github.com/MIOP167/NOVA-Player" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
       </ul>
 
@@ -1580,7 +1674,7 @@
           <div class="eyebrow">FAQ</div>
           <h2 class="section-title">常见问题</h2>
           <p class="section-lead">关于解码、默认播放器和安装包，你可能想知道的几件事。</p>
-          <p class="section-lead">还有别的问题？到 <a href="https://github.com/MIOP167/NOVA-Player/issues" target="_blank" rel="noopener noreferrer">GitHub Issues ↗</a> 反馈。</p>
+          <p class="section-lead">还有别的问题？填写 <a href="#feedback">问题反馈</a>，或直接发邮件到 <a href="mailto:3752365770@qq.com">3752365770@qq.com</a>。</p>
         </div>
 
         <div class="faq-list" data-reveal>
@@ -1665,6 +1759,74 @@
     </section>
 
     <!-- ============================================================
+         问题反馈
+         ============================================================ -->
+    <section class="section" id="feedback" style="padding-top: 36px;">
+      <div class="container">
+        <div class="feedback-shell" data-reveal>
+          <div class="feedback-copy">
+            <div class="eyebrow">FEEDBACK</div>
+            <h2 class="section-title">遇到问题，直接反馈。</h2>
+            <p class="section-lead">播放异常、安装失败、字幕或音轨问题，或者有功能建议，都可以填写右侧表单。反馈内容会发到 <a href="mailto:3752365770@qq.com">3752365770@qq.com</a>。</p>
+            <ul class="feedback-points">
+              <li>写清楚你用的版本、视频格式和具体现象，能更快定位问题。</li>
+              <li>如果遇到花屏、闪退或打不开，欢迎附上软件日志文件。</li>
+              <li>网站不会保存你填写的内容，反馈只通过你的邮件客户端发送。</li>
+            </ul>
+            <div class="feedback-mail">
+              <span>反馈邮箱</span>
+              <strong><a href="mailto:3752365770@qq.com">3752365770@qq.com</a></strong>
+            </div>
+          </div>
+
+          <form class="feedback-form" id="feedbackForm" novalidate>
+            <div class="feedback-row">
+              <label class="feedback-field" for="fbType">
+                <span class="field-label">问题类型</span>
+                <select id="fbType" name="type">
+                  <option value="播放问题">播放问题</option>
+                  <option value="安装 / 卸载问题">安装 / 卸载问题</option>
+                  <option value="字幕 / 音轨问题">字幕 / 音轨问题</option>
+                  <option value="功能建议">功能建议</option>
+                  <option value="其他">其他</option>
+                </select>
+              </label>
+              <label class="feedback-field" for="fbVersion">
+                <span class="field-label">软件版本</span>
+                <select id="fbVersion" name="version">
+                  <option value="v1.2.1（当前最新版）">v1.2.1（当前最新版）</option>
+                  <option value="v1.1.0">v1.1.0</option>
+                  <option value="v1.0.0">v1.0.0</option>
+                  <option value="不确定">不确定</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="feedback-field" for="fbContact">
+              <span class="field-label">你的称呼 / 联系方式<span class="optional">选填</span></span>
+              <input id="fbContact" name="contact" type="text" maxlength="80" placeholder="例如：小陈 / QQ 或邮箱，方便回复你">
+            </label>
+
+            <label class="feedback-field" for="fbMessage">
+              <span class="field-label">问题描述<span class="required">必填</span></span>
+              <textarea id="fbMessage" name="message" rows="5" maxlength="3000" required placeholder="请描述遇到的问题：当时在播放什么视频、做了什么操作、出现了什么现象……"></textarea>
+            </label>
+
+            <div class="feedback-actions">
+              <button class="btn btn-primary" type="submit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
+                发送反馈到邮箱
+              </button>
+              <button class="btn btn-ghost" type="button" id="copyFeedback">复制反馈内容</button>
+            </div>
+
+            <p class="feedback-hint" id="feedbackStatus" role="status" aria-live="polite">点击「发送反馈到邮箱」后会打开你的邮件客户端，收件人已填好 <strong>3752365770@qq.com</strong>，确认内容后点发送即可。如果没有弹出邮件窗口，可以点「复制反馈内容」，再到 <a href="https://mail.qq.com/" target="_blank" rel="noopener noreferrer">QQ 邮箱网页版 ↗</a> 手动发送。</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
          开源与技术栈
          ============================================================ -->
     <section class="section" id="source" style="padding-top: 36px;">
@@ -1744,7 +1906,7 @@
             <li><a href="https://github.com/MIOP167/NOVA-Player" target="_blank" rel="noopener noreferrer">源码仓库 ↗</a></li>
             <li><a href="#history">历史安装包</a></li>
             <li><a href="https://github.com/MIOP167/NOVA-Player/releases" target="_blank" rel="noopener noreferrer">全部 Release ↗</a></li>
-            <li><a href="https://github.com/MIOP167/NOVA-Player/issues" target="_blank" rel="noopener noreferrer">问题反馈 ↗</a></li>
+            <li><a href="#feedback">问题反馈</a></li>
             <li><a href="https://github.com/MIOP167/NOVA-Player/blob/main/README.md" target="_blank" rel="noopener noreferrer">项目说明 ↗</a></li>
           </ul>
         </div>
@@ -1842,6 +2004,97 @@
         copyText.textContent = ok ? '已复制' : '复制失败';
         clearTimeout(copyTimer);
         copyTimer = setTimeout(() => { copyText.textContent = '复制'; }, 1800);
+      });
+
+      /* 问题反馈：生成邮件内容，通过本机邮件客户端发送到指定邮箱 */
+      const feedbackForm = document.getElementById('feedbackForm');
+      const fbType = document.getElementById('fbType');
+      const fbVersion = document.getElementById('fbVersion');
+      const fbContact = document.getElementById('fbContact');
+      const fbMessage = document.getElementById('fbMessage');
+      const feedbackStatus = document.getElementById('feedbackStatus');
+      const copyFeedback = document.getElementById('copyFeedback');
+      const feedbackMail = '3752365770@qq.com';
+
+      const setFeedbackStatus = (text, tone) => {
+        feedbackStatus.className = 'feedback-hint' + (tone ? ' ' + tone : '');
+        feedbackStatus.innerHTML = text;
+      };
+
+      const buildFeedbackText = () => {
+        const type = fbType.value || '其他';
+        const version = fbVersion.value || '不确定';
+        const contact = fbContact.value.trim() || '未填写';
+        const message = fbMessage.value.trim();
+        const now = new Date();
+        const time = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0') + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+        return [
+          '【NOVA PLAYER 问题反馈】',
+          '',
+          '问题类型：' + type,
+          '软件版本：' + version,
+          '联系方式：' + contact,
+          '',
+          '问题描述：',
+          message,
+          '',
+          '—— 以下为自动附带的环境信息 ——',
+          '页面：https://miop167.github.io/',
+          '系统 / 浏览器：' + (navigator.userAgent || '未知'),
+          '屏幕：' + (window.screen ? window.screen.width + ' × ' + window.screen.height : '未知'),
+          '提交时间：' + time
+        ].join('\n');
+      };
+
+      const buildFeedbackSubject = () => {
+        const firstLine = fbMessage.value.trim().split(/\r?\n/)[0].slice(0, 30);
+        return '[NOVA PLAYER 反馈] ' + (fbType.value || '其他') + (firstLine ? ' - ' + firstLine : '');
+      };
+
+      feedbackForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!fbMessage.value.trim()) {
+          setFeedbackStatus('请先填写「问题描述」，再发送反馈。', 'warn');
+          fbMessage.focus();
+          return;
+        }
+        const subject = buildFeedbackSubject();
+        const body = buildFeedbackText();
+        const mailto = 'mailto:' + feedbackMail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        setFeedbackStatus('已准备好反馈邮件，正在打开你的邮件客户端。收件人：<strong>' + feedbackMail + '</strong>。如果没有弹出邮件窗口，请点「复制反馈内容」，再到 <a href="https://mail.qq.com/" target="_blank" rel="noopener noreferrer">QQ 邮箱网页版 ↗</a> 手动发送。', 'ok');
+        window.location.href = mailto;
+      });
+
+      copyFeedback.addEventListener('click', async () => {
+        if (!fbMessage.value.trim()) {
+          setFeedbackStatus('请先填写「问题描述」，再复制反馈内容。', 'warn');
+          fbMessage.focus();
+          return;
+        }
+        const text = '收件人：' + feedbackMail + '\n主题：' + buildFeedbackSubject() + '\n\n' + buildFeedbackText();
+        let ok = false;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            ok = true;
+          }
+        } catch (err) { ok = false; }
+        if (!ok) {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+          document.body.removeChild(area);
+        }
+        if (ok) {
+          setFeedbackStatus('已复制反馈内容。请打开邮箱，把内容发送到 <strong>' + feedbackMail + '</strong>。', 'ok');
+        } else {
+          setFeedbackStatus('复制失败，请手动选择输入框里的文字复制，再发送到 <strong>' + feedbackMail + '</strong>。', 'warn');
+        }
       });
 
       /* 年份 */
