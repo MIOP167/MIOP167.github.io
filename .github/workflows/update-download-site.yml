@@ -1,0 +1,48 @@
+name: Update website download links
+
+on:
+  push:
+    paths:
+      - '.github/workflows/update-download-site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch index and manifest
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          p = Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          repls = {
+              'https://github.com/MIOP167/NOVA-Player/releases/download/v1.2.2/NOVA_Player_Setup_1.2.2.exe': 'installers/NOVA_Player_Setup_1.2.2.exe',
+              'https://github.com/MIOP167/NOVA-Player/releases/download/v1.2.1/NOVA_Player_Setup_1.2.1.exe': 'installers/NOVA_Player_Setup_1.2.1.exe',
+              'https://github.com/MIOP167/NOVA-Player/releases/download/v1.1.0/NOVA_Player_Setup_1.1.0.exe': 'installers/NOVA_Player_Setup_1.1.0.exe',
+              'https://github.com/MIOP167/NOVA-Player/releases/download/%E6%92%AD%E6%94%BE%E5%99%A8/NOVA_Player_._v1.0.0.exe': 'installers/NOVA_Player_Setup_1.0.0.exe',
+          }
+          for old, new in repls.items():
+              s = s.replace(f'href="{old}" target="_blank" rel="noopener noreferrer"', f'href="{new}" download="{new.split("/")[-1]}"')
+          s = s.replace('点击按钮直接下载最新版安装包。', '点击按钮直接从官网下载最新版安装包，不会跳转到其他网站或打开新的页面。')
+          p.write_text(s, encoding='utf-8')
+
+          j = Path('updates/latest.json')
+          data = json.loads(j.read_text(encoding='utf-8'))
+          data['installer_url'] = 'https://miop167.github.io/installers/NOVA_Player_Setup_1.2.2.exe'
+          j.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html updates/latest.json
+          if git diff --cached --quiet; then
+            echo "Nothing to update"
+          else
+            git commit -m "site: download installers directly from official site"
+            git push
+          fi
