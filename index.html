@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://miop167.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="NOVA PLAYER — 纯本地 Windows 桌面视频播放器">
-  <meta property="og:description" content="Tkinter 自绘深蓝赛博界面，内置 LibVLC 3.0.21 解码内核。无广告、无网页壳，约 48 MB 安装即用。">
+  <meta property="og:description" content="Tkinter 自绘深蓝赛博界面，内置 LibVLC 3.0.21 解码内核。无广告、无网页壳，约 42.1 MB 安装即用。">
   <meta property="og:url" content="https://miop167.github.io/">
   <meta property="og:image" content="https://miop167.github.io/assets/preview-playing.svg">
   <meta name="twitter:card" content="summary_large_image">
@@ -727,6 +727,123 @@
     .note-box strong { color: #c9edf6; font-weight: 600; }
 
     /* ============================================================
+       7.5 历史安装包
+       ============================================================ */
+    .history-grid { display: grid; gap: 20px; }
+
+    .history-card {
+      position: relative;
+      padding: clamp(22px, 3vw, 30px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(155deg, rgba(10, 25, 42, 0.82), rgba(5, 14, 26, 0.72));
+      overflow: hidden;
+    }
+    .history-card.latest {
+      border-color: rgba(67, 230, 242, 0.42);
+      background:
+        radial-gradient(520px 220px at 0% 0%, rgba(67, 230, 242, 0.10), transparent 70%),
+        linear-gradient(155deg, rgba(10, 28, 48, 0.94), rgba(5, 15, 28, 0.86));
+      box-shadow: 0 30px 70px -46px rgba(0, 0, 0, 0.95), 0 0 70px -46px rgba(67, 230, 242, 0.55);
+    }
+    .history-card.latest::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 8%; right: 8%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(134, 245, 255, 0.8), transparent);
+    }
+    .history-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      margin-bottom: 10px;
+    }
+    .history-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .history-version {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      letter-spacing: 0.01em;
+      color: #e9f9ff;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .badge-latest {
+      border: 1px solid rgba(67, 230, 242, 0.55);
+      background: rgba(67, 230, 242, 0.13);
+      color: var(--cyan-bright);
+    }
+    .badge-old {
+      border: 1px solid var(--line);
+      background: rgba(12, 31, 50, 0.55);
+      color: var(--muted);
+    }
+    .history-meta { color: var(--muted-2); font-size: 12px; line-height: 1.6; }
+    .history-meta code { font-family: var(--font-mono); color: #9fc6d8; font-size: 11.5px; }
+    .history-lead { margin: 0 0 14px; color: var(--muted); font-size: 13.8px; line-height: 1.78; }
+
+    .history-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0 16px;
+    }
+    .history-panel {
+      padding: 15px 16px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: rgba(3, 10, 19, 0.5);
+    }
+    .history-panel h4 {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 9px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .history-panel.pros h4 { color: #67f0c8; }
+    .history-panel.cons h4 { color: #ff8c98; }
+    .history-panel ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13.2px; line-height: 1.78; }
+    .history-panel li { margin-bottom: 5px; }
+    .history-panel li:last-child { margin-bottom: 0; }
+    .history-panel strong { color: #d7eef8; font-weight: 600; }
+
+    .history-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .history-sha {
+      flex: 1 1 320px;
+      min-width: 0;
+      color: var(--muted-2);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 1.7;
+      word-break: break-all;
+    }
+    .history-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .history-actions .btn { min-height: 42px; padding-inline: 18px; font-size: 13px; }
+    .history-note { margin-top: 16px; }
+
+    /* ============================================================
        8. 常见问题
        ============================================================ */
     .faq-grid {
@@ -930,6 +1047,7 @@
       .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .download-card { grid-template-columns: 1fr; }
       .download-side { border-left: 0; border-top: 1px solid var(--line); }
+      .history-columns { grid-template-columns: 1fr; }
       .faq-grid { grid-template-columns: 1fr; gap: 30px; }
       .faq-intro { position: static; }
     }
@@ -995,6 +1113,8 @@
       .dl-meta { grid-template-columns: 1fr; }
       .download-actions { display: grid; grid-template-columns: 1fr; }
       .download-actions .btn { width: 100%; }
+      .history-actions { width: 100%; display: grid; grid-template-columns: 1fr; }
+      .history-actions .btn { width: 100%; }
       .cta-band { padding: 30px 22px; }
       .cta-actions { width: 100%; display: grid; grid-template-columns: 1fr; }
       .cta-actions .btn { width: 100%; }
@@ -1038,12 +1158,13 @@
         <li><a href="#features">特性</a></li>
         <li><a href="#showcase">界面</a></li>
         <li><a href="#download">下载</a></li>
+        <li><a href="#history">历史安装包</a></li>
         <li><a href="#faq">常见问题</a></li>
         <li><a href="https://github.com/MIOP167/NOVA-Player" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
       </ul>
 
       <div class="nav-actions">
-        <a class="btn btn-primary btn-sm" href="#download">下载 v1.0.0</a>
+        <a class="btn btn-primary btn-sm" href="#download">下载 v1.2.1</a>
         <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-controls="navLinks" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -1058,7 +1179,7 @@
     <section class="hero" id="top">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>NOVA PLAYER · v1.0.0 · Windows x64</div>
+          <div class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>NOVA PLAYER · v1.2.1 · Windows x64</div>
           <h1>把每一种画面，<br><span class="grad">留在本地。</span></h1>
           <p class="hero-sub">
             <strong>NOVA PLAYER</strong> 是一个纯本地的 Windows 桌面视频播放器：Tkinter 自绘深蓝赛博界面，内置 LibVLC 3.0.21 解码内核，优先搞定 HEVC、AC-3 等编码的 MP4。无广告、无网页壳，程序本身不含联网逻辑。
@@ -1066,7 +1187,7 @@
           <div class="hero-actions">
             <a class="btn btn-primary" href="#download">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
-              下载 v1.0.0 安装包
+              下载 v1.2.1 安装包
             </a>
             <a class="btn btn-ghost" href="https://github.com/MIOP167/NOVA-Player" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-1.95c-3.18.7-3.85-1.53-3.85-1.53-.52-1.33-1.27-1.68-1.27-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.25 3.33.95.1-.74.4-1.25.72-1.53-2.54-.29-5.2-1.27-5.2-5.66 0-1.25.44-2.27 1.18-3.07-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.17a10.9 10.9 0 0 1 5.74 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.75.12 3.04.73.8 1.17 1.82 1.17 3.07 0 4.4-2.67 5.36-5.21 5.65.41.35.78 1.05.78 2.12v3.15c0 .3.21.66.79.55A11.4 11.4 0 0 0 12 .8Z"/></svg>
@@ -1104,14 +1225,14 @@
         </div>
       </div>
 
-      <div class="container stats-wrap">
+      <div class="container stats-wrap" data-reveal>
         <div class="stats">
           <div class="stat">
             <span class="stat-num">365</span>
             <span class="stat-label">内置 VLC 解码插件</span>
           </div>
           <div class="stat">
-            <span class="stat-num">48 MB</span>
+            <span class="stat-num">42.1 MB</span>
             <span class="stat-label">安装包大小 · 开箱即用</span>
           </div>
           <div class="stat">
@@ -1131,14 +1252,14 @@
          ============================================================ -->
     <section class="section features" id="features">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div class="eyebrow">WHY NOVA</div>
           <h2 class="section-title">小体积，硬实力。</h2>
           <p class="section-lead">把解码交给 LibVLC，把界面捏在自己手里。NOVA PLAYER 只做一件事：让本地视频打开就能好好播。</p>
         </div>
 
         <div class="feature-grid">
-          <article class="feature-card">
+          <article class="feature-card" data-reveal>
             <div class="feature-top">
               <div class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="m10 9 5 3-5 3Z"/><path d="M8 3v4M16 3v4M8 17v4M16 17v4"/></svg>
@@ -1149,7 +1270,7 @@
             <p>内置完整 LibVLC 3.0.21 插件，覆盖 H.264、HEVC / H.265（含 10-bit）、MPEG-4，以及 AAC、MP3、AC-3、E-AC-3、DTS、FLAC、Opus 等音轨。</p>
           </article>
 
-          <article class="feature-card">
+          <article class="feature-card" data-reveal>
             <div class="feature-top">
               <div class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7l2 2h9v11H3Z"/><path d="M3 10h18"/></svg>
@@ -1160,7 +1281,7 @@
             <p>MP4 优先兼容之外，还支持 MKV、MOV、M4V、AVI、WMV、FLV、WebM、TS、M2TS、MPG、MPEG、3GP、VOB 等常见格式。</p>
           </article>
 
-          <article class="feature-card">
+          <article class="feature-card" data-reveal>
             <div class="feature-top">
               <div class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7v10l-8 4-8-4V7Z"/><path d="m9.5 9 5 3-5 3Z"/></svg>
@@ -1171,7 +1292,7 @@
             <p>深蓝、浅青、蓝灰配色，低对比网格背景。按钮、进度条、音量条、占位页全部由 Tkinter Canvas 从零绘制，不依赖第三方 UI 库。</p>
           </article>
 
-          <article class="feature-card">
+          <article class="feature-card" data-reveal>
             <div class="feature-top">
               <div class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
@@ -1182,26 +1303,26 @@
             <p>F / F11 切换全屏，Esc 退出。全屏自动收起顶栏与底栏，鼠标静止约 2.6 秒隐藏控制条，移动鼠标立即唤出。</p>
           </article>
 
-          <article class="feature-card">
+          <article class="feature-card" data-reveal>
             <div class="feature-top">
               <div class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><circle cx="9" cy="12" r="2.5" fill="currentColor" stroke="none"/><path d="M4 6v4M4 14v4M20 6v4M20 14v4"/></svg>
               </div>
               <span class="feature-index">05</span>
             </div>
-            <h3>拖到哪，跳到哪</h3>
-            <p>点击或拖动进度条即可跳转，拖动时显示预览时间、松手才生效。音量滑块、静音开关、当前时间与总时长一目了然。</p>
+            <h3>拖入即播，切换不卡</h3>
+            <p>空闲时拖入视频直接播放；播放中再拖入另一个视频会弹出选集页。媒体后台异步打开，切换时界面不冻结，也有“覆盖当前播放”开关。</p>
           </article>
 
-          <article class="feature-card">
+          <article class="feature-card" data-reveal>
             <div class="feature-top">
               <div class="feature-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
               </div>
               <span class="feature-index">06</span>
             </div>
-            <h3>开箱即用</h3>
-            <p>安装包内置 Python 运行时与完整 VLC 插件，目标电脑不必再装 Python 或 VLC。约 48 MB，当前用户安装，不需要管理员权限。</p>
+            <h3>设置页 + 开箱即用</h3>
+            <p>设置页集中管理音量、倍速、播完行为、字幕、播放记忆、窗口记忆与硬件解码。安装包约 42.1 MB，内置 Python 与 VLC，无需管理员权限。</p>
           </article>
         </div>
       </div>
@@ -1212,16 +1333,18 @@
          ============================================================ -->
     <section class="section showcase" id="showcase">
       <div class="container showcase-grid">
-        <div class="showcase-copy">
+        <div class="showcase-copy" data-reveal>
           <div class="eyebrow">PURE TKINTER</div>
           <h2 class="section-title">没有网页壳，<br>只有一块画布。</h2>
           <p class="section-lead">整个界面由 Python 标准库 Tkinter + Canvas 实时绘制，不依赖 WebView、Electron 或任何前端框架。启动快、占用低，也很安静。</p>
 
           <ul class="check-list">
             <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span><strong>画面自适应窗口</strong>：保持原始宽高比，支持高 DPI 缩放与任务栏避让。</span></li>
-            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span><strong>硬件解码默认开启</strong>：自动使用 D3D11VA / DXVA2，老显卡花屏时可用 <code>NOVA_HW_DECODE=none</code> 切回软件解码。</span></li>
-            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span><strong>错误不闪退</strong>：损坏文件或打开失败会进入错误占位页，不会误报播放结束。</span></li>
-            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span><strong>命令行直接打开</strong>：支持把视频文件路径传给程序，右键「打开方式」或拖到 exe 图标都能用。</span></li>
+            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span><strong>硬件解码可切换</strong>：默认自动使用 D3D11VA / DXVA2；老显卡花屏时在设置页选择「关闭硬解（纯软件解码）」即可（下次启动生效）。</span></li>
+            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span><strong>拖拽与选集页</strong>：空闲拖入直接播放；正在播放时拖入另一个视频会弹出选集页，可点选某一集、全部加入列表，或开启「拖入新视频时覆盖当前播放」直接无缝切换。</span></li>
+            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span><strong>设置页集中管理</strong>：默认音量、默认倍速、播完行为、自动续播、同名字幕、窗口与播放列表记忆、全屏自动隐藏、硬件解码都能在「设置」里调整，<code>Ctrl+,</code> 直接打开。</span></li>
+            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span><strong>播放列表 · 字幕 · 音轨 · 倍速</strong>：支持队列连播、同名外挂字幕自动匹配、多音轨下拉切换、0.5x–2.0x 倍速与逐文件播放记忆。</span></li>
+            <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span><strong>错误不闪退</strong>：损坏、DRM 加密、权限不足、编码不支持会给出具体错误占位页；日志落盘便于排查，命令行与右键打开方式都能用。</span></li>
           </ul>
 
           <div class="tag-list" aria-label="支持的常见格式">
@@ -1229,7 +1352,7 @@
           </div>
         </div>
 
-        <div class="idle-card">
+        <div class="idle-card" data-reveal>
           <img src="assets/preview-idle.svg" width="920" height="620" alt="NOVA PLAYER 初始待机界面：深蓝网格、声呐环和等待播放提示">
           <div class="idle-caption">
             <span>初始占位页 · 等待选择本地视频</span>
@@ -1244,20 +1367,20 @@
          ============================================================ -->
     <section class="section" id="download">
       <div class="container">
-        <div class="download-card">
+        <div class="download-card" data-reveal>
           <div class="download-main">
-            <div class="eyebrow">DOWNLOAD · v1.0.0</div>
+            <div class="eyebrow">DOWNLOAD · v1.2.1 · 当前最新</div>
             <h2 class="section-title">把 NOVA PLAYER 装进电脑。</h2>
             <p class="section-lead">一个安装包，自带全部运行时。双击、选语言、点安装，半分钟就能用上。</p>
 
             <div class="dl-meta">
               <div class="dl-meta-item">
                 <span>安装包</span>
-                <strong><code>NOVA_Player_Setup_1.0.0.exe</code></strong>
+                <strong><code>NOVA_Player_Setup_1.2.1.exe</code></strong>
               </div>
               <div class="dl-meta-item">
                 <span>版本与大小</span>
-                <strong>v1.0.0 · 约 47.8 MB</strong>
+                <strong>v1.2.1 · 约 42.1 MB</strong>
               </div>
               <div class="dl-meta-item">
                 <span>系统要求</span>
@@ -1271,7 +1394,7 @@
 
             <div class="sha-box">
               <span class="sha-label">SHA-256</span>
-              <span class="sha-value" id="shaValue">6C035742CA52F53EFBF23C56370EB9D02DD6A51FCA39251B90EF26C99B734FEF</span>
+              <span class="sha-value" id="shaValue">ED74859EF63B24C21211BA6D913D1EF3B45B69292B2E9DA24A85A053D075242F</span>
               <button class="copy-btn" id="copySha" type="button" aria-label="复制安装包 SHA-256">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span id="copyShaText">复制</span>
@@ -1279,21 +1402,22 @@
             </div>
 
             <div class="download-actions">
-              <a class="btn btn-primary" href="https://github.com/MIOP167/NOVA-Player/releases" target="_blank" rel="noopener noreferrer">
+              <a class="btn btn-primary" href="https://github.com/MIOP167/NOVA-Player/releases/download/v1.2.1/NOVA_Player_Setup_1.2.1.exe" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
-                下载 v1.0.0 安装包
+                下载 v1.2.1 安装包
               </a>
+              <a class="btn btn-ghost" href="#history">查看历史安装包 ↓</a>
               <a class="btn btn-ghost" href="https://github.com/MIOP167/NOVA-Player" target="_blank" rel="noopener noreferrer">
                 查看源码仓库 ↗
               </a>
             </div>
-            <p class="note-box" style="margin: 16px 0 0; padding: 10px 13px;">安装包发布在 GitHub Releases 页面；如果打开后暂未看到文件，说明版本还在上传中。</p>
+            <p class="note-box" style="margin: 16px 0 0; padding: 10px 13px;">点击按钮直接下载最新版安装包。如果想回退旧版本，或想先了解每个版本的优缺点，请查看下方 <a href="#history" style="color: var(--cyan);">历史安装包</a>。</p>
           </div>
 
           <aside class="download-side">
             <h3>安装步骤</h3>
             <ol class="steps">
-              <li><strong>运行安装包</strong>双击 <code>NOVA_Player_Setup_1.0.0.exe</code>。</li>
+              <li><strong>运行安装包</strong>双击 <code>NOVA_Player_Setup_1.2.1.exe</code>。</li>
               <li><strong>选择语言</strong>选择「简体中文」或「English」。</li>
               <li><strong>点击安装</strong>等待约半分钟，完成后可直接启动。</li>
               <li><strong>开始播放</strong>桌面和开始菜单会出现 NOVA Player 快捷方式。</li>
@@ -1307,19 +1431,184 @@
     </section>
 
     <!-- ============================================================
+         历史安装包
+         ============================================================ -->
+    <section class="section" id="history" style="padding-top: 36px;">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">RELEASE ARCHIVE</div>
+          <h2 class="section-title">历史安装包</h2>
+          <p class="section-lead">最新版固定在最上面。每个版本的优点、缺点和已知问题都写在卡片里，方便按需选择或回退旧版。</p>
+        </div>
+
+        <div class="history-grid">
+          <!-- 最新版：固定第一 -->
+          <article class="history-card latest" data-reveal>
+            <div class="history-head">
+              <div class="history-title-row">
+                <h3 class="history-version">NOVA Player v1.2.1</h3>
+                <span class="badge badge-latest">● 当前最新版</span>
+              </div>
+              <span class="history-meta">2026-12-19 · 约 42.1 MB · Windows 10 / 11 64 位</span>
+            </div>
+            <p class="history-lead">推荐所有用户安装。修复了 1.1.0 播放中拖入新视频卡死的问题，新增拖入选集页、设置页和“拖入新视频时覆盖当前播放”开关。空闲拖入直接播放，不弹窗；正在播放时拖入另一个视频才会弹出选集页。</p>
+
+            <div class="history-columns">
+              <div class="history-panel pros">
+                <h4>✔ 优点</h4>
+                <ul>
+                  <li><strong>拖入切换不卡死</strong>：媒体改为后台线程异步打开，切视频时界面保持流畅，旧视频立即停止。</li>
+                  <li><strong>拖入选集页</strong>：播放中拖入视频可点选某一集立即播放，其余自动加入播放列表；空闲 / 停止时拖入直接播放。</li>
+                  <li><strong>设置页</strong>：顶栏「设置」或 <code>Ctrl+,</code> 打开，集中管理默认音量、默认倍速、播完行为、自动续播、同名字幕、记忆和硬件解码。</li>
+                  <li><strong>覆盖当前播放开关</strong>：开启后播放中拖入视频会无缝切到新视频，不再弹选集页（也可在选集页底部勾选记住）。</li>
+                  <li><strong>功能完整</strong>：保留播放列表、外挂字幕、多音轨切换、0.5x–2.0x 倍速、播放记忆、错误诊断、日志落盘和文件关联候选注册。</li>
+                </ul>
+              </div>
+              <div class="history-panel cons">
+                <h4>✘ 缺点 / 已知限制</h4>
+                <ul>
+                  <li><strong>仅 Windows 10 / 11 64 位</strong>：没有 macOS、Linux 或移动端版本。</li>
+                  <li><strong>安装包未签名</strong>：Windows SmartScreen 可能提示“未知发布者”，需要点“更多信息 → 仍要运行”。</li>
+                  <li><strong>不能静默设为默认播放器</strong>：受 Windows 10/11 限制，安装后仍需在「默认应用」或系统设置里确认一次。</li>
+                  <li><strong>体积不算小</strong>：安装包约 42.1 MB，安装后约 150 MB（内置 LibVLC 与 Python/Tk 运行时）。</li>
+                  <li><strong>字幕与编码限制</strong>：外挂字幕只支持文本字幕（srt / ass / ssa / vtt / sub / smi），不支持 PGS / VobSub 图形字幕；字幕字体、大小、位置暂不可调；不支持 DRM 加密与 H.266/VVC，老 CPU/GPU 播高码流 4K/8K 可能掉帧。</li>
+                  <li><strong>细节待补</strong>：硬件解码切换需重启生效；只有深色主题，暂无托盘模式、多窗口 / 画中画、截图、在线字幕搜索、自动更新；卸载不会自动清除 <code>%APPDATA%</code> 中的配置和播放记忆。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="history-foot">
+              <span class="history-sha">SHA-256：ED74859EF63B24C21211BA6D913D1EF3B45B69292B2E9DA24A85A053D075242F</span>
+              <div class="history-actions">
+                <a class="btn btn-primary" href="https://github.com/MIOP167/NOVA-Player/releases/download/v1.2.1/NOVA_Player_Setup_1.2.1.exe" target="_blank" rel="noopener noreferrer">下载 v1.2.1</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- v1.1.0 -->
+          <article class="history-card" data-reveal>
+            <div class="history-head">
+              <div class="history-title-row">
+                <h3 class="history-version">NOVA Player v1.1.0</h3>
+                <span class="badge badge-old">历史版本</span>
+              </div>
+              <span class="history-meta">2026-12-19 · 约 42.1 MB · Windows 10 / 11 64 位</span>
+            </div>
+            <p class="history-lead">1.0.0 之后的大版本更新，补齐了日常播放器该有的功能；但播放中拖入另一个视频会卡死，仅建议用于对比或排障。</p>
+
+            <div class="history-columns">
+              <div class="history-panel pros">
+                <h4>✔ 优点</h4>
+                <ul>
+                  <li><strong>播放列表</strong>：顶栏「列表」或 <code>L</code> 打开，支持添加文件 / 文件夹、清空、点击切换、自动连播。</li>
+                  <li><strong>字幕与音轨</strong>：自动匹配同名 / 同目录外挂字幕，支持手动加载与字幕轨切换；多音轨下拉切换，切后自动把进度拉回原位置。</li>
+                  <li><strong>倍速与记忆</strong>：0.5x–2.0x 倍速、逐文件播放记忆、窗口位置与大小记忆、音量 / 倍速 / 播完行为记忆。</li>
+                  <li><strong>更完整的细节</strong>：播完行为（下一集 / 重播 / 停在结尾）、快捷键、具体错误诊断、日志落盘、安装器注册常见视频后缀「打开方式」候选。</li>
+                </ul>
+              </div>
+              <div class="history-panel cons">
+                <h4>✘ 缺点 / 已知限制</h4>
+                <ul>
+                  <li><strong>拖入视频会卡死</strong>：播放一个视频时把另一个视频拖进窗口，整个播放器会无响应（v1.2.1 已修复）。</li>
+                  <li><strong>没有设置页</strong>：音量、倍速、播完行为等需要在工具栏调整或手动改 <code>config.json</code>。</li>
+                  <li><strong>缺少开关</strong>：没有“拖入覆盖当前播放”选项，也没有硬件解码开关，只能设置环境变量 <code>NOVA_HW_DECODE=none</code> 强制软解。</li>
+                  <li><strong>相同的平台与格式限制</strong>：仅 Windows 10/11 64 位、未签名、不支持 DRM 与图形字幕外挂、不支持 H.266/VVC；安装后约 150 MB。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="history-foot">
+              <span class="history-sha">SHA-256：EF052A97A795D4D71CB8548586E914645F9DDEDEEAAE8CD1676020E682DFCEC2</span>
+              <div class="history-actions">
+                <a class="btn btn-ghost" href="https://github.com/MIOP167/NOVA-Player/releases/download/v1.1.0/NOVA_Player_Setup_1.1.0.exe" target="_blank" rel="noopener noreferrer">下载 v1.1.0</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- v1.0.0 -->
+          <article class="history-card" data-reveal>
+            <div class="history-head">
+              <div class="history-title-row">
+                <h3 class="history-version">NOVA Player v1.0.0</h3>
+                <span class="badge badge-old">最初版本</span>
+              </div>
+              <span class="history-meta">2026-12-18 · 约 45.6 MB · Windows 10 / 11 64 位</span>
+            </div>
+            <p class="history-lead">最初的可用版本，只有最基础的单文件播放能力，适合作为版本起点或兼容性对照。</p>
+
+            <div class="history-columns">
+              <div class="history-panel pros">
+                <h4>✔ 优点</h4>
+                <ul>
+                  <li><strong>初版骨架完整</strong>：Tkinter 自绘深蓝赛博界面 + 内置 LibVLC 3.0.21，纯本地、无广告、无网页壳、程序不含联网逻辑。</li>
+                  <li><strong>基础解码齐全</strong>：支持 H.264、HEVC（含 10-bit）、AAC / MP3 / AC-3 等音轨，以及 MP4、MKV、MOV、AVI 等十余种常见容器。</li>
+                  <li><strong>基础播放体验</strong>：点击 / 拖动进度条、悬停预览时间、音量与静音、全屏自动隐藏控制条、命令行与拖拽打开单个文件。</li>
+                  <li><strong>开箱即用</strong>：安装包约 45.6 MB，内置运行时，无需另装 Python 或 VLC。</li>
+                </ul>
+              </div>
+              <div class="history-panel cons">
+                <h4>✘ 缺点 / 已知限制</h4>
+                <ul>
+                  <li><strong>功能很少</strong>：没有播放列表、外挂字幕、多音轨切换、倍速播放、播放记忆、窗口记忆。</li>
+                  <li><strong>没有设置页与默认应用入口</strong>：也不注册文件关联，只能手动打开视频或把 exe 设为默认程序。</li>
+                  <li><strong>拖入切换会卡死</strong>：播放中拖入另一个视频容易卡死无响应（v1.2.1 已修复）。</li>
+                  <li><strong>错误提示笼统</strong>：缺少损坏 / DRM / 权限 / 编码不支持的具体诊断与日志落盘。</li>
+                  <li><strong>相同的平台与格式限制</strong>：仅 Windows 10/11 64 位、未签名、不支持 DRM、图形字幕外挂与 H.266/VVC。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="history-foot">
+              <span class="history-sha">SHA-256：6C035742CA52F53EFBF23C56370EB9D02DD6A51FCA39251B90EF26C99B734FEF<br>下载文件由最初 Release 提供，仓库内文件名为 NOVA_Player_._v1.0.0.exe，内容与 1.0.0 安装包一致。</span>
+              <div class="history-actions">
+                <a class="btn btn-ghost" href="https://github.com/MIOP167/NOVA-Player/releases/download/%E6%92%AD%E6%94%BE%E5%99%A8/NOVA_Player_._v1.0.0.exe" target="_blank" rel="noopener noreferrer">下载 v1.0.0</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="note-box history-note" data-reveal><strong>关于 v1.2.0：</strong>v1.2.0 是 1.2.1 之前的过渡版本——已经加入设置页与拖入选集页，但空闲时拖入视频也会弹选集页；该问题在 v1.2.1 中修正，因此 v1.2.0 未单独保留安装包，请直接使用 v1.2.1。</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
          常见问题
          ============================================================ -->
     <section class="section" id="faq">
       <div class="container faq-grid">
-        <div class="faq-intro">
+        <div class="faq-intro" data-reveal>
           <div class="eyebrow">FAQ</div>
           <h2 class="section-title">常见问题</h2>
           <p class="section-lead">关于解码、默认播放器和安装包，你可能想知道的几件事。</p>
           <p class="section-lead">还有别的问题？到 <a href="https://github.com/MIOP167/NOVA-Player/issues" target="_blank" rel="noopener noreferrer">GitHub Issues ↗</a> 反馈。</p>
         </div>
 
-        <div class="faq-list">
+        <div class="faq-list" data-reveal>
           <details class="faq-item" open>
+            <summary>拖入视频会发生什么？什么时候会弹选集页？</summary>
+            <div class="faq-body">
+              <p><strong>没有在播放视频时</strong>（空闲或已停止）拖入视频：直接播放，不弹窗。</p>
+              <p><strong>正在播放视频时</strong>再拖入另一个视频：默认弹出深色选集页，可点选某一集立即播放（覆盖当前），其余视频自动加入播放列表；也可点“全部加入播放列表”不打断当前播放。</p>
+              <p>如果不想每次都看到选集页，可在设置页开启「拖入新视频时覆盖当前播放」，或在选集页底部勾选“以后拖入视频时直接覆盖当前播放”。开启后播放中拖入视频会直接无缝切到新视频，旧视频立即停止。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>这个版本有什么缺点 / 还不支持什么？</summary>
+            <div class="faq-body">
+              <ul>
+                <li><strong>平台</strong>：仅支持 Windows 10 / 11 64 位，没有 macOS、Linux、移动端。</li>
+                <li><strong>代码签名</strong>：安装包未签名，SmartScreen 可能提示未知发布者。</li>
+                <li><strong>默认播放器</strong>：不能静默强设，需要用户在系统里确认一次。</li>
+                <li><strong>体积</strong>：安装包约 42.1 MB，安装后约 150 MB。</li>
+                <li><strong>字幕</strong>：只支持文本外挂字幕（srt / ass / ssa / vtt / sub / smi），不支持 PGS / VobSub 图形字幕；字幕字体、大小、位置暂不可调。</li>
+                <li><strong>格式</strong>：不支持 DRM 加密视频与 H.266 / VVC 等新编码；老 CPU / GPU 播放高码流 4K / 8K HEVC 可能掉帧。</li>
+                <li><strong>功能</strong>：硬件解码切换需重启生效；暂无浅色主题、托盘模式、多窗口 / 画中画、截图、在线字幕搜索和自动更新；卸载不会自动删除配置与播放记忆。</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="faq-item">
             <summary>NOVA PLAYER 能播放哪些视频？</summary>
             <div class="faq-body">
               <p>优先兼容 MP4，包括 H.264、HEVC / H.265（含 10-bit Main 10）视频，以及 AAC、MP3、AC-3、E-AC-3、DTS、FLAC、Opus 等音轨。同时也支持 MKV、MOV、AVI、WMV、FLV、WebM、TS、M2TS、MPG、3GP 等常见容器。</p>
@@ -1343,22 +1632,23 @@
           <details class="faq-item">
             <summary>怎么把它设为默认视频播放器？</summary>
             <div class="faq-body">
-              <p>当前版本不会自动注册文件关联，需要手动选择一次：右键任意一个 <code>.mp4</code> 文件 → <strong>打开方式</strong> → <strong>选择其他应用</strong> → 选择 <strong>NOVA Player</strong>；列表里没有就点「在这台电脑上查找其他应用」，粘贴：</p>
+              <p>安装器会把 NOVA Player 注册到 MP4、MKV、MOV、AVI 等常见视频后缀的「打开方式」和默认应用能力列表。Windows 10/11 不允许安装程序静默抢夺默认程序，所以还需要确认一次：在软件顶栏点「默认应用」打开系统设置，或在任意视频上右键 → <strong>打开方式</strong> → <strong>选择其他应用</strong> → 选择 <strong>NOVA Player</strong> → 勾选「始终使用此应用打开」。</p>
+              <p>如果在列表里没看到，可以点「在这台电脑上查找其他应用」，粘贴：</p>
               <p><code>%LocalAppData%\Programs\NOVA Player\NOVA Player.exe</code></p>
-              <p>然后勾选「始终使用此应用打开 .mp4 文件」。Windows 按文件后缀分别记录默认程序，MKV、MOV、AVI 等格式需要各设置一次。</p>
+              <p>Windows 按文件后缀分别记录默认程序，MKV、MOV、AVI 等格式需要各设置一次。</p>
             </div>
           </details>
 
           <details class="faq-item">
             <summary>画面花屏、绿屏或黑屏，但有声音？</summary>
             <div class="faq-body">
-              <p>多半是老显卡驱动和硬件解码不兼容。打开终端或 CMD 执行以下命令后重新启动，强制使用软件解码：</p>
-              <p><code>set NOVA_HW_DECODE=none</code></p>
+              <p>多半是老显卡驱动和硬件解码不兼容。打开软件顶栏「设置」→「性能与高级」→「硬件解码」，改为「关闭硬解（纯软件解码）」，保存后重新启动程序即可。</p>
+              <p>也可以临时设置环境变量强制软解：<code>set NOVA_HW_DECODE=none</code>。</p>
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>为什么安装包只有 48 MB，安装后却占约 170 MB？</summary>
+            <summary>为什么安装包只有 42 MB，安装后却占约 150 MB？</summary>
             <div class="faq-body">
               <p>安装包使用 LZMA2 高压缩；安装后的 <code>_internal</code> 目录包含完整的 LibVLC 插件、Tcl/Tk 界面库和 Python 运行时，这是不依赖外部环境独立运行所必需的。</p>
             </div>
@@ -1379,39 +1669,39 @@
          ============================================================ -->
     <section class="section" id="source" style="padding-top: 36px;">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div class="eyebrow">OPEN SOURCE</div>
           <h2 class="section-title">开源，透明，继续进化。</h2>
           <p class="section-lead">界面与逻辑都在一个单人能读懂的 Python 文件里，配套一键 Windows 打包脚本。</p>
         </div>
 
         <div class="source-grid">
-          <div class="source-card">
+          <div class="source-card" data-reveal>
             <h3>技术栈</h3>
             <div class="tag-list" style="margin-bottom: 16px;">
               <span class="tag">Python 3.12</span><span class="tag">Tkinter + Canvas</span><span class="tag">LibVLC 3.0.21</span><span class="tag">python-vlc 3.0.21203</span><span class="tag">PyInstaller 6.22</span><span class="tag">Inno Setup 6</span>
             </div>
-            <p>从 Linux 测试环境到 Windows 安装包，全部使用真实 LibVLC 进行 HEVC Main 10 + AC-3 5.1 回放验证；损坏文件会进入错误页，不会卡死。</p>
+            <p>v1.2.1 使用真实 LibVLC 3.0.21 验证了中文 + 空格路径播放、外挂字幕、播放中拖入选集、覆盖切换与界面流畅度；也完成了 PyInstaller 打包与 Inno Setup 静默安装 / 卸载清理测试。</p>
           </div>
 
-          <div class="source-card">
+          <div class="source-card" data-reveal>
             <h3>接下来</h3>
             <ul class="roadmap">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>安装时注册常见视频格式关联，支持在「默认应用」里一次性设为默认</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>拖拽文件进入窗口直接播放</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>字幕加载与多音轨切换</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>播放列表与记忆播放进度</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>字幕样式自定义（字体、大小、位置、描边）</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>硬件解码切换免重启生效，以及更多解码兼容性选项</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>托盘 / 迷你模式与窗口置顶</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>多窗口 / 画中画与浅色主题</span></li>
             </ul>
           </div>
         </div>
 
-        <div class="cta-band">
+        <div class="cta-band" data-reveal>
           <div>
             <h2>准备好换掉自带播放器了吗？</h2>
-            <p>Windows 10 / 11 64 位 · 约 48 MB · 免装 Python 与 VLC</p>
+            <p>Windows 10 / 11 64 位 · 约 42.1 MB · 免装 Python 与 VLC</p>
           </div>
           <div class="cta-actions">
-            <a class="btn btn-primary" href="#download">下载 v1.0.0</a>
+            <a class="btn btn-primary" href="#download">下载 v1.2.1</a>
             <a class="btn btn-ghost" href="https://github.com/MIOP167/NOVA-Player" target="_blank" rel="noopener noreferrer">在 GitHub 查看源码 ↗</a>
           </div>
         </div>
@@ -1443,6 +1733,7 @@
             <li><a href="#features">功能特性</a></li>
             <li><a href="#showcase">界面预览</a></li>
             <li><a href="#download">下载安装</a></li>
+            <li><a href="#history">历史安装包</a></li>
             <li><a href="#faq">常见问题</a></li>
           </ul>
         </div>
@@ -1451,7 +1742,8 @@
           <h4>资源</h4>
           <ul>
             <li><a href="https://github.com/MIOP167/NOVA-Player" target="_blank" rel="noopener noreferrer">源码仓库 ↗</a></li>
-            <li><a href="https://github.com/MIOP167/NOVA-Player/releases" target="_blank" rel="noopener noreferrer">发行版下载 ↗</a></li>
+            <li><a href="#history">历史安装包</a></li>
+            <li><a href="https://github.com/MIOP167/NOVA-Player/releases" target="_blank" rel="noopener noreferrer">全部 Release ↗</a></li>
             <li><a href="https://github.com/MIOP167/NOVA-Player/issues" target="_blank" rel="noopener noreferrer">问题反馈 ↗</a></li>
             <li><a href="https://github.com/MIOP167/NOVA-Player/blob/main/README.md" target="_blank" rel="noopener noreferrer">项目说明 ↗</a></li>
           </ul>
