@@ -1,0 +1,46 @@
+name: Sync installers from releases
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sync-installers.yml'
+      - 'installers/.gitkeep'
+  schedule:
+    - cron: '17 3 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download installer assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p installers
+          tags=$(gh release list -R MIOP167/NOVA-Player --limit 100 --json tagName -q '.[].tagName')
+          for tag in $tags; do
+            echo "== $tag =="
+            gh release download "$tag" -R MIOP167/NOVA-Player --pattern '*.exe' --dir installers --clobber || true
+          done
+          if [ -f installers/NOVA_Player_._v1.0.0.exe ]; then
+            mv -f installers/NOVA_Player_._v1.0.0.exe installers/NOVA_Player_Setup_1.0.0.exe
+          fi
+          ls -lh installers
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add installers
+          if git diff --cached --quiet; then
+            echo "No installer changes"
+          else
+            git commit -m "chore: sync installers from releases"
+            git push
+          fi
