@@ -1,9 +1,9 @@
 {
-  "version": "1.2.2",
-  "installer_url": "https://miop167.github.io/installers/NOVA_Player_Setup_1.2.2.exe",
-  "sha256": "77fea6b45cdaca2671f87992af232cdc421e9eb8c5785ab96d4ef3337c019072",
-  "size": 44180619,
-  "notes": "1. 修复部分场景下窗口偶发挂起、点击无响应（AppHangB1）的问题\n2. 新增软件内检查更新、下载校验与静默覆盖安装\n3. 优化 VLC 播放控制线程模型，播放更稳定",
+  "version": "1.2.3",
+  "installer_url": "https://miop167.github.io/installers/NOVA_Player_Setup_1.2.3.exe",
+  "sha256": "970965170c80931d5bfb7b7d3e49ac9d2c0fc63bb4fbd0e2d709a397366f4c38",
+  "size": 47666370,
+  "notes": "1. 新增多窗口：顶栏「新窗口」或 Ctrl+N，同时播放多个视频\n2. 主窗口有关闭其他窗口时仅隐藏，最后一个窗口关闭才退出\n3. 设置修改自动同步到所有窗口，保留应用内更新与挂起修复",
   "published_at": "2026-12-19",
   "force": false
 }
