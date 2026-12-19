@@ -926,6 +926,7 @@
     .feedback-form textarea:focus { border-color: var(--line-strong); background-color: rgba(5, 15, 27, 0.92); box-shadow: 0 0 0 3px rgba(67, 230, 242, 0.12); }
     .feedback-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2px; }
     .feedback-actions .btn { min-height: 44px; padding-inline: 20px; font-size: 13.5px; }
+    .feedback-actions .btn:disabled { opacity: 0.62; cursor: not-allowed; transform: none; box-shadow: none; }
     .feedback-hint { margin: 0; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; background: rgba(3, 10, 19, 0.48); color: var(--muted-2); font-size: 12.3px; line-height: 1.7; }
     .feedback-hint.ok { border-color: rgba(103, 240, 200, 0.35); color: #8cebcf; }
     .feedback-hint.warn { border-color: rgba(255, 140, 152, 0.35); color: #ff9ba6; }
@@ -1767,11 +1768,11 @@
           <div class="feedback-copy">
             <div class="eyebrow">FEEDBACK</div>
             <h2 class="section-title">遇到问题，直接反馈。</h2>
-            <p class="section-lead">播放异常、安装失败、字幕或音轨问题，或者有功能建议，都可以填写右侧表单。反馈内容会发到 <a href="mailto:3752365770@qq.com">3752365770@qq.com</a>。</p>
+            <p class="section-lead">播放异常、安装失败、字幕或音轨问题，或者有功能建议，都可以填写右侧表单。点发送后内容会直接送达 <a href="mailto:3752365770@qq.com">3752365770@qq.com</a>，不用打开邮箱，页面也不会跳转。</p>
             <ul class="feedback-points">
               <li>写清楚你用的版本、视频格式和具体现象，能更快定位问题。</li>
               <li>如果遇到花屏、闪退或打不开，欢迎附上软件日志文件。</li>
-              <li>网站不会保存你填写的内容，反馈只通过你的邮件客户端发送。</li>
+              <li>网站不会保存你填写的内容，提交后由表单服务直接转送到反馈邮箱。</li>
             </ul>
             <div class="feedback-mail">
               <span>反馈邮箱</span>
@@ -1780,6 +1781,7 @@
           </div>
 
           <form class="feedback-form" id="feedbackForm" novalidate>
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
             <div class="feedback-row">
               <label class="feedback-field" for="fbType">
                 <span class="field-label">问题类型</span>
@@ -1813,14 +1815,14 @@
             </label>
 
             <div class="feedback-actions">
-              <button class="btn btn-primary" type="submit">
+              <button class="btn btn-primary" type="submit" id="submitFeedback">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
-                发送反馈到邮箱
+                <span id="submitFeedbackLabel">发送反馈</span>
               </button>
-              <button class="btn btn-ghost" type="button" id="copyFeedback">复制反馈内容</button>
+              <button class="btn btn-ghost" type="button" id="copyFeedback">复制反馈内容（备用）</button>
             </div>
 
-            <p class="feedback-hint" id="feedbackStatus" role="status" aria-live="polite">点击「发送反馈到邮箱」后会打开你的邮件客户端，收件人已填好 <strong>3752365770@qq.com</strong>，确认内容后点发送即可。如果没有弹出邮件窗口，可以点「复制反馈内容」，再到 <a href="https://mail.qq.com/" target="_blank" rel="noopener noreferrer">QQ 邮箱网页版 ↗</a> 手动发送。</p>
+            <p class="feedback-hint" id="feedbackStatus" role="status" aria-live="polite">填好后点「发送反馈」，内容会直接发送到 <strong>3752365770@qq.com</strong>，页面不会跳转，也不需要打开邮箱。</p>
           </form>
         </div>
       </div>
@@ -2006,7 +2008,7 @@
         copyTimer = setTimeout(() => { copyText.textContent = '复制'; }, 1800);
       });
 
-      /* 问题反馈：生成邮件内容，通过本机邮件客户端发送到指定邮箱 */
+      /* 问题反馈：网页内直接提交到表单服务，转送到指定邮箱，不跳转页面 */
       const feedbackForm = document.getElementById('feedbackForm');
       const fbType = document.getElementById('fbType');
       const fbVersion = document.getElementById('fbVersion');
@@ -2014,7 +2016,11 @@
       const fbMessage = document.getElementById('fbMessage');
       const feedbackStatus = document.getElementById('feedbackStatus');
       const copyFeedback = document.getElementById('copyFeedback');
+      const submitFeedback = document.getElementById('submitFeedback');
+      const submitFeedbackLabel = document.getElementById('submitFeedbackLabel');
       const feedbackMail = '3752365770@qq.com';
+      const feedbackEndpoint = 'https://formsubmit.co/ajax/' + feedbackMail;
+      let feedbackBusy = false;
 
       const setFeedbackStatus = (text, tone) => {
         feedbackStatus.className = 'feedback-hint' + (tone ? ' ' + tone : '');
@@ -2051,18 +2057,73 @@
         return '[NOVA PLAYER 反馈] ' + (fbType.value || '其他') + (firstLine ? ' - ' + firstLine : '');
       };
 
-      feedbackForm.addEventListener('submit', (event) => {
+      feedbackForm.addEventListener('submit', async (event) => {
         event.preventDefault();
+        if (feedbackBusy) return;
         if (!fbMessage.value.trim()) {
           setFeedbackStatus('请先填写「问题描述」，再发送反馈。', 'warn');
           fbMessage.focus();
           return;
         }
-        const subject = buildFeedbackSubject();
-        const body = buildFeedbackText();
-        const mailto = 'mailto:' + feedbackMail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-        setFeedbackStatus('已准备好反馈邮件，正在打开你的邮件客户端。收件人：<strong>' + feedbackMail + '</strong>。如果没有弹出邮件窗口，请点「复制反馈内容」，再到 <a href="https://mail.qq.com/" target="_blank" rel="noopener noreferrer">QQ 邮箱网页版 ↗</a> 手动发送。', 'ok');
-        window.location.href = mailto;
+
+        const honey = feedbackForm.querySelector('[name="_honey"]');
+        if (honey && honey.value) {
+          setFeedbackStatus('反馈已发送，谢谢！', 'ok');
+          return;
+        }
+
+        const contact = fbContact.value.trim();
+        const payload = {
+          _subject: buildFeedbackSubject(),
+          _template: 'table',
+          _captcha: 'false',
+          name: contact || '匿名用户',
+          email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) ? contact : 'noreply@miop167.github.io',
+          contact: contact || '未填写',
+          type: fbType.value || '其他',
+          version: fbVersion.value || '不确定',
+          message: buildFeedbackText()
+        };
+
+        feedbackBusy = true;
+        submitFeedback.disabled = true;
+        submitFeedbackLabel.textContent = '发送中…';
+        setFeedbackStatus('正在发送反馈，请稍候…', '');
+
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timeoutId = controller ? setTimeout(() => controller.abort(), 20000) : null;
+
+        try {
+          const response = await fetch(feedbackEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: controller ? controller.signal : undefined
+          });
+          let data = {};
+          try { data = await response.json(); } catch (err) { data = {}; }
+          const ok = response.ok && data && (data.success === true || data.success === 'true');
+
+          if (ok) {
+            setFeedbackStatus('反馈已发送，谢谢！你的反馈已送达 <strong>' + feedbackMail + '</strong>。', 'ok');
+            fbMessage.value = '';
+            fbContact.value = '';
+          } else {
+            const msg = data && data.message ? String(data.message) : '';
+            if (/activat/i.test(msg)) {
+              setFeedbackStatus('反馈邮箱通道尚未完成激活，暂时无法直接发送。请先到 <strong>' + feedbackMail + '</strong> 查收并点击 FormSubmit 的激活邮件，激活后即可直接在网页发送。', 'warn');
+            } else {
+              setFeedbackStatus('发送失败，请稍后重试。也可以点「复制反馈内容（备用）」，手动发送到 <strong>' + feedbackMail + '</strong>。', 'warn');
+            }
+          }
+        } catch (err) {
+          setFeedbackStatus('发送失败，可能是网络问题。请稍后重试，或点「复制反馈内容（备用）」，手动发送到 <strong>' + feedbackMail + '</strong>。', 'warn');
+        } finally {
+          if (timeoutId) clearTimeout(timeoutId);
+          feedbackBusy = false;
+          submitFeedback.disabled = false;
+          submitFeedbackLabel.textContent = '发送反馈';
+        }
       });
 
       copyFeedback.addEventListener('click', async () => {
