@@ -14,22 +14,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download and verify installer
+      - name: Download installer
         run: |
-          set -euo pipefail
+          set +e
           mkdir -p installers
-          curl -L --fail --retry 3 --max-time 600 -o installers/NOVA_Player_Setup_1.2.3.exe 'https://aka.doubaocdn.com/s/P39OyGXxl5'
-          echo '970965170c80931d5bfb7b7d3e49ac9d2c0fc63bb4fbd0e2d709a397366f4c38  installers/NOVA_Player_Setup_1.2.3.exe' | sha256sum -c -
-          ls -lh installers/NOVA_Player_Setup_1.2.3.exe
+          curl -L -sS --max-time 180 -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36' -H 'Referer: https://www.doubao.com/' -D /tmp/headers.txt -o /tmp/nova.exe 'https://aka.doubaocdn.com/s/P39OyGXxl5'
+          rc=$?
+          echo "curl_exit=$rc" > download-debug.txt
+          head -c 1500 /tmp/headers.txt >> download-debug.txt 2>&1 || true
+          echo '' >> download-debug.txt
+          ls -l /tmp/nova.exe >> download-debug.txt 2>&1 || true
+          hash=$(sha256sum /tmp/nova.exe 2>/dev/null | cut -d' ' -f1)
+          echo "hash=$hash" >> download-debug.txt
+          if [ "$hash" = '970965170c80931d5bfb7b7d3e49ac9d2c0fc63bb4fbd0e2d709a397366f4c38' ]; then
+            cp /tmp/nova.exe installers/NOVA_Player_Setup_1.2.3.exe
+            echo 'HASH_OK' >> download-debug.txt
+          else
+            echo 'HASH_BAD' >> download-debug.txt
+            head -c 200 /tmp/nova.exe 2>/dev/null | tr -cd '[:print:]' >> download-debug.txt || true
+          fi
       - name: Commit and push
         run: |
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add installers/NOVA_Player_Setup_1.2.3.exe
+          git add installers/NOVA_Player_Setup_1.2.3.exe download-debug.txt 2>/dev/null || git add download-debug.txt || true
           if git diff --cached --quiet; then
-            echo 'Installer already present'
+            echo 'Nothing to commit'
           else
-            git commit -m 'chore: add NOVA Player 1.2.3 installer'
+            git commit -m 'chore: import NOVA Player 1.2.3 installer'
             git push
           fi
