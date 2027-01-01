@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NOVA PLAYER — 纯本地 Windows 桌面视频播放器</title>
-  <meta name="description" content="NOVA PLAYER 是一个纯本地的 Windows 桌面视频播放器：Tkinter 自绘深蓝赛博界面，内置 LibVLC 3.0.21 解码内核，优先兼容 HEVC、AC-3 等编码的 MP4，无需安装 Python 或 VLC，无广告、无网页壳。">
-  <meta name="keywords" content="NOVA PLAYER,Windows 视频播放器,HEVC 播放器,Tkinter,LibVLC,本地播放器,开源">
+  <title>NOVA — 本地视频 / 图片 / 音频工具家族</title>
+  <meta name="description" content="NOVA 家族是三个互不捆绑的纯本地 Windows 工具：NOVA PLAYER 视频播放器、NOVA VIEWER 图片查看器、NOVA AUDIO 音频播放器。Tkinter 自绘深蓝赛博界面，无广告、无网页壳，除检查更新外不联网。">
+  <meta name="keywords" content="NOVA PLAYER,NOVA VIEWER,NOVA AUDIO,Windows 视频播放器,图片查看器,音频播放器,Tkinter,LibVLC,本地播放器,开源">
   <meta name="theme-color" content="#050b14">
   <link rel="canonical" href="https://miop167.github.io/">
   <meta property="og:type" content="website">
@@ -609,6 +609,8 @@
       box-shadow: 0 40px 100px -50px rgba(0, 0, 0, 0.95), 0 0 90px -50px rgba(67, 230, 242, 0.45);
       overflow: hidden;
     }
+
+    .products { display: grid; gap: 30px; }
 
     .download-card::before {
       content: "";
@@ -1462,9 +1464,15 @@
          ============================================================ -->
     <section class="section" id="download">
       <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">DOWNLOAD · NOVA 家族</div>
+          <h2 class="section-title">视频、图片、音频，三件套，各自独立。</h2>
+          <p class="section-lead">NOVA 家族是三个互不捆绑的纯本地 Windows 工具：NOVA PLAYER 管视频、NOVA VIEWER 管图片、NOVA AUDIO 管音频。各自独立安装包、独立更新入口，按需下载即可。</p>
+        </div>
+        <div class="products">
         <div class="download-card" data-reveal>
           <div class="download-main">
-            <div class="eyebrow">DOWNLOAD · v1.3.0 · 当前最新</div>
+            <div class="eyebrow">DOWNLOAD · NOVA PLAYER · v1.3.0 · 当前最新</div>
             <h2 class="section-title">把 NOVA PLAYER 装进电脑。</h2>
             <p class="section-lead">一个安装包，自带全部运行时。从 v1.2.2 开始支持软件内检查更新、静默覆盖安装；v1.3.0 把多窗口、托盘、迷你模式和版本回退一并补齐，后续版本不用再卸载重装。</p>
 
@@ -1521,6 +1529,123 @@
               <strong>关于 SmartScreen：</strong>安装包未购买代码签名证书，Windows 可能提示「未知发布者」。点击「更多信息 → 仍要运行」即可。
             </div>
           </aside>
+        </div>
+
+        <!-- ② 图片查看器 NOVA VIEWER -->
+        <div class="download-card" data-reveal>
+          <div class="download-main">
+            <div class="eyebrow">DOWNLOAD · NOVA VIEWER · v1.0.0 · 当前最新</div>
+            <h2 class="section-title">把 NOVA VIEWER 装进电脑。</h2>
+            <p class="section-lead">纯本地图片查看器，支持 jpg / jpeg / png / bmp / gif / webp / tif / tiff / ico；可拖入图片文件或整个文件夹左右翻页，滚轮最大 32 倍放大到像素级，支持全屏、旋转与适应窗口；软件内可检查更新，无广告，除更新外不联网。</p>
+
+            <div class="dl-meta">
+              <div class="dl-meta-item">
+                <span>安装包</span>
+                <strong><code>NOVA_Viewer_Setup_1.0.0.exe</code></strong>
+              </div>
+              <div class="dl-meta-item">
+                <span>版本与大小</span>
+                <strong>v1.0.0 · 约 15.8 MB</strong>
+              </div>
+              <div class="dl-meta-item">
+                <span>系统要求</span>
+                <strong>Windows 10 / 11 · 64 位</strong>
+              </div>
+              <div class="dl-meta-item">
+                <span>安装方式</span>
+                <strong>当前用户安装 · 无需管理员权限</strong>
+              </div>
+            </div>
+
+            <div class="sha-box">
+              <span class="sha-label">SHA-256</span>
+              <span class="sha-value">091CD531D2F39FD5CE9E00C82DEDC25DF945A8ACEA8D9915210E937E07FB3276</span>
+              <button class="copy-btn" type="button" aria-label="复制安装包 SHA-256">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>复制</span>
+              </button>
+            </div>
+
+            <div class="download-actions">
+              <a class="btn btn-primary" href="installers/NOVA_Viewer_Setup_1.0.0.exe" download="NOVA_Viewer_Setup_1.0.0.exe">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+                下载 v1.0.0 安装包
+              </a>
+            </div>
+            <p class="note-box" style="margin: 16px 0 0; padding: 10px 13px;">点击按钮直接从官网下载，不会跳转或打开新页面；以后可在软件顶栏「检查更新」直接升级，无需再手动下载安装。</p>
+          </div>
+
+          <aside class="download-side">
+            <h3>安装步骤</h3>
+            <ol class="steps">
+              <li><strong>运行安装包</strong>双击 <code>NOVA_Viewer_Setup_1.0.0.exe</code>，无需先卸载其他软件。</li>
+              <li><strong>选择语言</strong>选择「简体中文」或「English」。</li>
+              <li><strong>点击安装</strong>等待片刻，完成后可直接启动。</li>
+              <li><strong>以后升级</strong>顶栏「检查更新」，有新版按提示更新即可。</li>
+            </ol>
+            <div class="note-box">
+              <strong>关于 SmartScreen：</strong>安装包未购买代码签名证书，Windows 可能提示「未知发布者」。点击「更多信息 → 仍要运行」即可。
+            </div>
+          </aside>
+        </div>
+
+        <!-- ③ 音频播放器 NOVA AUDIO -->
+        <div class="download-card" data-reveal>
+          <div class="download-main">
+            <div class="eyebrow">DOWNLOAD · NOVA AUDIO · v1.0.0 · 当前最新</div>
+            <h2 class="section-title">把 NOVA AUDIO 装进电脑。</h2>
+            <p class="section-lead">纯本地音频播放器，支持 mp3 / flac / m4a / aac / wav / ogg / wma / opus / ape；中间基线上下对称的四层分层曲线波纹，点按或拖动进度即可跳转；解码优先 LibVLC，缺少 VLC 运行时自动退回系统 MCI；软件内可检查更新，无广告。</p>
+
+            <div class="dl-meta">
+              <div class="dl-meta-item">
+                <span>安装包</span>
+                <strong><code>NOVA_Audio_Setup_1.0.0.exe</code></strong>
+              </div>
+              <div class="dl-meta-item">
+                <span>版本与大小</span>
+                <strong>v1.0.0 · 约 12.7 MB</strong>
+              </div>
+              <div class="dl-meta-item">
+                <span>系统要求</span>
+                <strong>Windows 10 / 11 · 64 位</strong>
+              </div>
+              <div class="dl-meta-item">
+                <span>安装方式</span>
+                <strong>当前用户安装 · 无需管理员权限</strong>
+              </div>
+            </div>
+
+            <div class="sha-box">
+              <span class="sha-label">SHA-256</span>
+              <span class="sha-value">C8B4B64AFAB510FBA09D21580F32163F8D385E4C83E41272146E7C834111025F</span>
+              <button class="copy-btn" type="button" aria-label="复制安装包 SHA-256">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>复制</span>
+              </button>
+            </div>
+
+            <div class="download-actions">
+              <a class="btn btn-primary" href="installers/NOVA_Audio_Setup_1.0.0.exe" download="NOVA_Audio_Setup_1.0.0.exe">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+                下载 v1.0.0 安装包
+              </a>
+            </div>
+            <p class="note-box" style="margin: 16px 0 0; padding: 10px 13px;">点击按钮直接从官网下载，不会跳转或打开新页面；以后可在软件顶栏「检查更新」直接升级。清单暂无可更新版本时，会提示已是最新版。</p>
+          </div>
+
+          <aside class="download-side">
+            <h3>安装步骤</h3>
+            <ol class="steps">
+              <li><strong>运行安装包</strong>双击 <code>NOVA_Audio_Setup_1.0.0.exe</code>，无需先卸载其他软件。</li>
+              <li><strong>选择语言</strong>选择「简体中文」或「English」。</li>
+              <li><strong>点击安装</strong>等待片刻，完成后可直接启动。</li>
+              <li><strong>以后升级</strong>顶栏「检查更新」，有新版按提示更新即可。</li>
+            </ol>
+            <div class="note-box">
+              <strong>关于 SmartScreen：</strong>安装包未购买代码签名证书，Windows 可能提示「未知发布者」。点击「更多信息 → 仍要运行」即可。
+            </div>
+          </aside>
+        </div>
         </div>
       </div>
     </section>
@@ -1930,9 +2055,10 @@
               <label class="feedback-field" for="fbType">
                 <span class="field-label">问题类型</span>
                 <select id="fbType" name="type">
-                  <option value="播放问题">播放问题</option>
+                  <option value="播放 / 查看问题">播放 / 查看问题</option>
                   <option value="安装 / 卸载问题">安装 / 卸载问题</option>
                   <option value="字幕 / 音轨问题">字幕 / 音轨问题</option>
+                  <option value="缩放 / 显示问题">缩放 / 显示问题</option>
                   <option value="功能建议">功能建议</option>
                   <option value="其他">其他</option>
                 </select>
@@ -1940,11 +2066,11 @@
               <label class="feedback-field" for="fbVersion">
                 <span class="field-label">软件版本</span>
                 <select id="fbVersion" name="version">
-                  <option value="v1.3.0（当前最新版）">v1.3.0（当前最新版）</option>
-                  <option value="v1.2.2">v1.2.2</option>
-                  <option value="v1.2.1">v1.2.1</option>
-                  <option value="v1.1.0">v1.1.0</option>
-                  <option value="v1.0.0">v1.0.0</option>
+                  <option value="PLAYER v1.3.0（当前最新版）">PLAYER v1.3.0（当前最新版）</option>
+                  <option value="PLAYER v1.2.2">PLAYER v1.2.2</option>
+                  <option value="PLAYER v1.2.1">PLAYER v1.2.1</option>
+                  <option value="VIEWER v1.0.0">VIEWER v1.0.0</option>
+                  <option value="AUDIO v1.0.0">AUDIO v1.0.0</option>
                   <option value="不确定">不确定</option>
                 </select>
               </label>
@@ -2061,7 +2187,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span>© <span id="year">2026</span> NOVA PLAYER · 本地播放，纯粹一点。</span>
+        <span>© <span id="year">2026</span> NOVA 家族 · 本地工具，纯粹一点。</span>
         <span>第三方组件版权归各自作者所有 · LibVLC / VLC media player 为其各自权利人商标</span>
       </div>
     </div>
@@ -2123,35 +2249,37 @@
         revealItems.forEach((item) => item.classList.add('in'));
       }
 
-      /* 复制 SHA-256 */
-      const copyBtn = document.getElementById('copySha');
-      const copyText = document.getElementById('copyShaText');
-      const shaValue = document.getElementById('shaValue').textContent.trim();
-      let copyTimer = null;
-      copyBtn.addEventListener('click', async () => {
-        let ok = false;
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(shaValue);
-            ok = true;
+      /* 复制 SHA-256（多个安装包通用） */
+      document.querySelectorAll('.sha-box .copy-btn').forEach((copyBtn) => {
+        const root = copyBtn.closest('.sha-box');
+        const copyText = copyBtn.querySelector('span');
+        const shaValue = root.querySelector('.sha-value').textContent.trim();
+        let copyTimer = null;
+        copyBtn.addEventListener('click', async () => {
+          let ok = false;
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(shaValue);
+              ok = true;
+            }
+          } catch (err) { ok = false; }
+
+          if (!ok) {
+            const area = document.createElement('textarea');
+            area.value = shaValue;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+            document.body.removeChild(area);
           }
-        } catch (err) { ok = false; }
 
-        if (!ok) {
-          const area = document.createElement('textarea');
-          area.value = shaValue;
-          area.setAttribute('readonly', '');
-          area.style.position = 'fixed';
-          area.style.opacity = '0';
-          document.body.appendChild(area);
-          area.select();
-          try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
-          document.body.removeChild(area);
-        }
-
-        copyText.textContent = ok ? '已复制' : '复制失败';
-        clearTimeout(copyTimer);
-        copyTimer = setTimeout(() => { copyText.textContent = '复制'; }, 1800);
+          copyText.textContent = ok ? '已复制' : '复制失败';
+          clearTimeout(copyTimer);
+          copyTimer = setTimeout(() => { copyText.textContent = '复制'; }, 1800);
+        });
       });
 
       /* 问题反馈：网页内直接提交到表单服务，转送到指定邮箱，不跳转页面 */
@@ -2181,7 +2309,7 @@
         const now = new Date();
         const time = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0') + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
         return [
-          '【NOVA PLAYER 问题反馈】',
+          '【NOVA 问题反馈】',
           '',
           '问题类型：' + type,
           '软件版本：' + version,
@@ -2200,7 +2328,7 @@
 
       const buildFeedbackSubject = () => {
         const firstLine = fbMessage.value.trim().split(/\r?\n/)[0].slice(0, 30);
-        return '[NOVA PLAYER 反馈] ' + (fbType.value || '其他') + (firstLine ? ' - ' + firstLine : '');
+        return '[NOVA 反馈] ' + (fbType.value || '其他') + (firstLine ? ' - ' + firstLine : '');
       };
 
       feedbackForm.addEventListener('submit', async (event) => {
