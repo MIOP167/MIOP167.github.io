@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "installer_url": "https://miop167.github.io/installers/NOVA_Viewer_Setup_1.0.0.exe",
+  "sha256": "091cd531d2f39fd5ce9e00c82dedc25df945a8acea8d9915210e937e07fb3276",
+  "size": 16586347,
+  "notes": "1. 本地图片查看器，支持 jpg/jpeg/png/bmp/gif/webp/tif/tiff/ico\n2. 可拖入图片文件或整个文件夹，文件夹内左右翻页\n3. 滚轮与 +/- 缩放，最大 32 倍放大到像素级；F 全屏、R 旋转、0 适应窗口、Esc 退出全屏\n4. 顶栏「检查更新」应用内更新；纯本地、无广告，除检查更新外不联网",
+  "published_at": "2027-01-01",
+  "force": false
+}
