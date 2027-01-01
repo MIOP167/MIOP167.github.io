@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -658,6 +658,10 @@
     }
     .product-panel { display: none; }
     .product-panel.active { display: block; }
+
+    /* 整页产品切换 */
+    .product-page { display: none; }
+    .product-page.active { display: block; }
 
     .download-card::before {
       content: "";
@@ -1333,6 +1337,10 @@
 
   <main id="main">
     <!-- ============================================================
+         PLAYER 产品页（视频播放器）
+         ============================================================ -->
+    <div class="product-page active" data-product="player">
+    <!-- ============================================================
          首屏
          ============================================================ -->
     <section class="hero" id="top">
@@ -1520,206 +1528,13 @@
         </div>
       </div>
     </section>
+    </div><!-- /product-page player（首屏 + 特性 + 界面） -->
+
 
     <!-- ============================================================
-         下载
+         PLAYER 产品页（历史安装包 + 常见问题 + 开源）
          ============================================================ -->
-    <section class="section" id="download">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div class="eyebrow">DOWNLOAD · NOVA 家族</div>
-          <h2 class="section-title">视频、图片、音频，三件套，各自独立。</h2>
-          <p class="section-lead">NOVA 家族是三个互不捆绑的纯本地 Windows 工具：NOVA PLAYER 管视频、NOVA VIEWER 管图片、NOVA AUDIO 管音频。各自独立安装包、独立更新入口，按需下载即可。</p>
-        </div>
-        <div class="products">
-        <div class="product-panel active" id="panel-player" data-reveal>
-        <div class="download-card" data-reveal>
-          <div class="download-main">
-            <div class="eyebrow">DOWNLOAD · NOVA PLAYER · v1.3.0 · 当前最新</div>
-            <h2 class="section-title">把 NOVA PLAYER 装进电脑。</h2>
-            <p class="section-lead">一个安装包，自带全部运行时。从 v1.2.2 开始支持软件内检查更新、静默覆盖安装；v1.3.0 把多窗口、托盘、迷你模式和版本回退一并补齐，后续版本不用再卸载重装。</p>
-
-            <div class="dl-meta">
-              <div class="dl-meta-item">
-                <span>安装包</span>
-                <strong><code>NOVA_Player_Setup_1.3.0.exe</code></strong>
-              </div>
-              <div class="dl-meta-item">
-                <span>版本与大小</span>
-                <strong>v1.3.0 · 约 45.5 MB</strong>
-              </div>
-              <div class="dl-meta-item">
-                <span>系统要求</span>
-                <strong>Windows 10 / 11 · 64 位</strong>
-              </div>
-              <div class="dl-meta-item">
-                <span>安装方式</span>
-                <strong>当前用户安装 · 无需管理员权限</strong>
-              </div>
-            </div>
-
-            <div class="sha-box">
-              <span class="sha-label">SHA-256</span>
-              <span class="sha-value" id="shaValue">970965170C80931D5BFB7B7D3E49AC9D2C0FC63BB4FBD0E2D709A397366F4C38</span>
-              <button class="copy-btn" id="copySha" type="button" aria-label="复制安装包 SHA-256">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <span id="copyShaText">复制</span>
-              </button>
-            </div>
-
-            <div class="download-actions">
-              <a class="btn btn-primary" href="installers/NOVA_Player_Setup_1.3.0.exe" download="NOVA_Player_Setup_1.3.0.exe">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
-                下载 v1.3.0 安装包
-              </a>
-              <a class="btn btn-ghost" href="#history">查看历史安装包 ↓</a>
-              <a class="btn btn-ghost" href="https://github.com/MIOP167/NOVA-Player" target="_blank" rel="noopener noreferrer">
-                查看源码仓库 ↗
-              </a>
-            </div>
-            <p class="note-box" style="margin: 16px 0 0; padding: 10px 13px;">点击按钮直接从官网下载最新版安装包，不会跳转到其他网站或打开新的页面。v1.2.1 及更早版本没有更新模块，需要最后手动安装一次 v1.2.2 或直接安装最新版 v1.3.0；之后的新版本都可以在软件内「设置 → 软件更新」直接升级。想回退旧版本可查看下方 <a href="#history" style="color: var(--cyan);">历史安装包</a>。</p>
-          </div>
-
-          <aside class="download-side">
-            <h3>安装步骤</h3>
-            <ol class="steps">
-              <li><strong>运行安装包</strong>双击 <code>NOVA_Player_Setup_1.3.0.exe</code>，已有旧版可直接覆盖安装，无需先卸载。</li>
-              <li><strong>选择语言</strong>选择「简体中文」或「English」。</li>
-              <li><strong>点击安装</strong>等待约半分钟，完成后可直接启动；配置与播放记忆会保留。</li>
-              <li><strong>以后升级</strong>软件启动时自动检查新版本，弹窗点「立即更新」即可，不需再手动下载安装。</li>
-            </ol>
-            <div class="note-box">
-              <strong>关于 SmartScreen：</strong>安装包未购买代码签名证书，Windows 可能提示「未知发布者」。点击「更多信息 → 仍要运行」即可。
-            </div>
-          </aside>
-        </div>
-
-        </div><!-- /panel-player -->
-
-        <!-- ② 图片查看器 NOVA VIEWER -->
-        <div class="product-panel" id="panel-viewer" data-reveal>
-        <div class="download-card" data-reveal>
-          <div class="download-main">
-            <div class="eyebrow">DOWNLOAD · NOVA VIEWER · v1.0.0 · 当前最新</div>
-            <h2 class="section-title">把 NOVA VIEWER 装进电脑。</h2>
-            <p class="section-lead">纯本地图片查看器，支持 jpg / jpeg / png / bmp / gif / webp / tif / tiff / ico；可拖入图片文件或整个文件夹左右翻页，滚轮最大 32 倍放大到像素级，支持全屏、旋转与适应窗口；软件内可检查更新，无广告，除更新外不联网。</p>
-
-            <div class="dl-meta">
-              <div class="dl-meta-item">
-                <span>安装包</span>
-                <strong><code>NOVA_Viewer_Setup_1.0.0.exe</code></strong>
-              </div>
-              <div class="dl-meta-item">
-                <span>版本与大小</span>
-                <strong>v1.0.0 · 约 15.8 MB</strong>
-              </div>
-              <div class="dl-meta-item">
-                <span>系统要求</span>
-                <strong>Windows 10 / 11 · 64 位</strong>
-              </div>
-              <div class="dl-meta-item">
-                <span>安装方式</span>
-                <strong>当前用户安装 · 无需管理员权限</strong>
-              </div>
-            </div>
-
-            <div class="sha-box">
-              <span class="sha-label">SHA-256</span>
-              <span class="sha-value">091CD531D2F39FD5CE9E00C82DEDC25DF945A8ACEA8D9915210E937E07FB3276</span>
-              <button class="copy-btn" type="button" aria-label="复制安装包 SHA-256">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <span>复制</span>
-              </button>
-            </div>
-
-            <div class="download-actions">
-              <a class="btn btn-primary" href="installers/NOVA_Viewer_Setup_1.0.0.exe" download="NOVA_Viewer_Setup_1.0.0.exe">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
-                下载 v1.0.0 安装包
-              </a>
-            </div>
-            <p class="note-box" style="margin: 16px 0 0; padding: 10px 13px;">点击按钮直接从官网下载，不会跳转或打开新页面；以后可在软件顶栏「检查更新」直接升级，无需再手动下载安装。</p>
-          </div>
-
-          <aside class="download-side">
-            <h3>安装步骤</h3>
-            <ol class="steps">
-              <li><strong>运行安装包</strong>双击 <code>NOVA_Viewer_Setup_1.0.0.exe</code>，无需先卸载其他软件。</li>
-              <li><strong>选择语言</strong>选择「简体中文」或「English」。</li>
-              <li><strong>点击安装</strong>等待片刻，完成后可直接启动。</li>
-              <li><strong>以后升级</strong>顶栏「检查更新」，有新版按提示更新即可。</li>
-            </ol>
-            <div class="note-box">
-              <strong>关于 SmartScreen：</strong>安装包未购买代码签名证书，Windows 可能提示「未知发布者」。点击「更多信息 → 仍要运行」即可。
-            </div>
-          </aside>
-        </div>
-
-        </div><!-- /panel-viewer -->
-
-        <!-- ③ 音频播放器 NOVA AUDIO -->
-        <div class="product-panel" id="panel-audio" data-reveal>
-        <div class="download-card" data-reveal>
-          <div class="download-main">
-            <div class="eyebrow">DOWNLOAD · NOVA AUDIO · v1.0.0 · 当前最新</div>
-            <h2 class="section-title">把 NOVA AUDIO 装进电脑。</h2>
-            <p class="section-lead">纯本地音频播放器，支持 mp3 / flac / m4a / aac / wav / ogg / wma / opus / ape；中间基线上下对称的四层分层曲线波纹，点按或拖动进度即可跳转；解码优先 LibVLC，缺少 VLC 运行时自动退回系统 MCI；软件内可检查更新，无广告。</p>
-
-            <div class="dl-meta">
-              <div class="dl-meta-item">
-                <span>安装包</span>
-                <strong><code>NOVA_Audio_Setup_1.0.0.exe</code></strong>
-              </div>
-              <div class="dl-meta-item">
-                <span>版本与大小</span>
-                <strong>v1.0.0 · 约 12.7 MB</strong>
-              </div>
-              <div class="dl-meta-item">
-                <span>系统要求</span>
-                <strong>Windows 10 / 11 · 64 位</strong>
-              </div>
-              <div class="dl-meta-item">
-                <span>安装方式</span>
-                <strong>当前用户安装 · 无需管理员权限</strong>
-              </div>
-            </div>
-
-            <div class="sha-box">
-              <span class="sha-label">SHA-256</span>
-              <span class="sha-value">C8B4B64AFAB510FBA09D21580F32163F8D385E4C83E41272146E7C834111025F</span>
-              <button class="copy-btn" type="button" aria-label="复制安装包 SHA-256">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <span>复制</span>
-              </button>
-            </div>
-
-            <div class="download-actions">
-              <a class="btn btn-primary" href="installers/NOVA_Audio_Setup_1.0.0.exe" download="NOVA_Audio_Setup_1.0.0.exe">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
-                下载 v1.0.0 安装包
-              </a>
-            </div>
-            <p class="note-box" style="margin: 16px 0 0; padding: 10px 13px;">点击按钮直接从官网下载，不会跳转或打开新页面；以后可在软件顶栏「检查更新」直接升级。清单暂无可更新版本时，会提示已是最新版。</p>
-          </div>
-
-          <aside class="download-side">
-            <h3>安装步骤</h3>
-            <ol class="steps">
-              <li><strong>运行安装包</strong>双击 <code>NOVA_Audio_Setup_1.0.0.exe</code>，无需先卸载其他软件。</li>
-              <li><strong>选择语言</strong>选择「简体中文」或「English」。</li>
-              <li><strong>点击安装</strong>等待片刻，完成后可直接启动。</li>
-              <li><strong>以后升级</strong>顶栏「检查更新」，有新版按提示更新即可。</li>
-            </ol>
-            <div class="note-box">
-              <strong>关于 SmartScreen：</strong>安装包未购买代码签名证书，Windows 可能提示「未知发布者」。点击「更多信息 → 仍要运行」即可。
-            </div>
-          </aside>
-        </div>
-        </div><!-- /panel-audio -->
-        </div>
-      </div>
-    </section>
-
+    <div class="product-page" data-product="player">
     <!-- ============================================================
          历史安装包
          ============================================================ -->
@@ -2097,9 +1912,472 @@
         </div>
       </div>
     </section>
+    </div><!-- /product-page player（历史 + FAQ） -->
+
 
     <!-- ============================================================
-         问题反馈
+         PLAYER 产品页（开源与技术栈）
+         ============================================================ -->
+    <div class="product-page" data-product="player">
+    <!-- ============================================================
+         开源与技术栈
+         ============================================================ -->
+    <section class="section" id="source" style="padding-top: 36px;">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">OPEN SOURCE</div>
+          <h2 class="section-title">开源，透明，继续进化。</h2>
+          <p class="section-lead">界面与逻辑都在一个单人能读懂的 Python 文件里，配套一键 Windows 打包脚本。</p>
+        </div>
+
+        <div class="source-grid">
+          <div class="source-card" data-reveal>
+            <h3>技术栈</h3>
+            <div class="tag-list" style="margin-bottom: 16px;">
+              <span class="tag">Python 3.12</span><span class="tag">Tkinter + Canvas</span><span class="tag">LibVLC 3.0.21</span><span class="tag">python-vlc 3.0.21203</span><span class="tag">PyInstaller 6.22</span><span class="tag">Inno Setup 6</span>
+            </div>
+            <p>v1.3.0 使用真实 LibVLC 3.0.21 验证了单线程播放控制、多窗口并行播放、中文 + 空格路径播放、外挂字幕与界面流畅度；同时延续了 PyInstaller 打包、Inno Setup 静默安装与应用内更新覆盖测试（下载校验、静默覆盖、自动重启、配置保留），并实测 1.2.3 → 1.3.0 应用内升级全链路。</p>
+          </div>
+
+          <div class="source-card" data-reveal>
+            <h3>接下来</h3>
+            <ul class="roadmap">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>字幕样式自定义（字体、大小、位置、描边）</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>硬件解码切换免重启生效，以及更多解码兼容性选项</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>托盘 / 迷你模式与窗口置顶</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>画中画与浅色主题</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cta-band" data-reveal>
+          <div>
+            <h2>准备好换掉自带播放器了吗？</h2>
+            <p>Windows 10 / 11 64 位 · 约 45.5 MB · 免装 Python 与 VLC</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="#download">下载 v1.3.0</a>
+            <a class="btn btn-ghost" href="https://github.com/MIOP167/NOVA-Player" target="_blank" rel="noopener noreferrer">在 GitHub 查看源码 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div><!-- /product-page player（开源） -->
+
+    <!-- ============================================================
+         VIEWER 产品页（图片查看器）
+         ============================================================ -->
+    <div class="product-page" data-product="viewer">
+      <section class="hero" id="top-viewer">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>NOVA VIEWER · v1.0.0 · Windows x64</div>
+            <h1>每一帧图片，<br><span class="grad">看清细节。</span></h1>
+            <p class="hero-sub">
+              <strong>NOVA VIEWER</strong> 是纯本地的 Windows 图片查看器：支持 jpg / jpeg / png / bmp / gif / webp / tif / tiff / ico，可拖入图片文件或整个文件夹左右翻页，滚轮最大 32 倍放大到像素级，支持全屏、旋转与适应窗口。无广告、无网页壳，除检查更新外不联网。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#download">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+                下载 v1.0.0 安装包
+              </a>
+            </div>
+            <ul class="hero-meta">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+                Windows 10 / 11 · 64 位
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5M5 8v8l7 5 7-5V8"/></svg>
+                无需安装 Python
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-3.5 7.7-8 9-4.5-1.3-8-4-8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg>
+                本地运行 · 无广告
+              </li>
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <div class="shot-frame">
+              <img src="assets/preview-idle.svg" width="920" height="620" alt="NOVA VIEWER 图片查看器界面示意：深蓝网格与等待打开图片的占位页">
+            </div>
+            <div class="float-chip chip-top" aria-hidden="true">
+              <span class="chip-k">缩放 32x</span>
+              <span class="chip-v">滚轮顺滑缩放</span>
+            </div>
+            <div class="float-chip chip-bottom" aria-hidden="true">
+              <span class="chip-k">拖拽翻页</span>
+              <span class="chip-v">文件夹直接打开</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section features">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div class="eyebrow">WHY NOVA VIEWER</div>
+            <h2 class="section-title">看图，轻量跟手。</h2>
+            <p class="section-lead">把渲染做得又快又稳，把界面留给图片本身。</p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card" data-reveal>
+              <div class="feature-top">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
+                </div>
+                <span class="feature-index">01</span>
+              </div>
+              <h3>滚轮顺滑缩放</h3>
+              <p>最大 32 倍放大到像素级，节流合并帧，拖动和缩放过程不卡顿；工作副本渲染，无常驻全分辨率副本。</p>
+            </article>
+
+            <article class="feature-card" data-reveal>
+              <div class="feature-top">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7l2 2h9v11H3Z"/><path d="m10 13 4 4m0-4-4 4"/></svg>
+                </div>
+                <span class="feature-index">02</span>
+              </div>
+              <h3>文件夹拖入翻页</h3>
+              <p>拖入图片文件或整个文件夹即可左右切换，无需一张张打开；支持常见位图与动图格式。</p>
+            </article>
+
+            <article class="feature-card" data-reveal>
+              <div class="feature-top">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
+                </div>
+                <span class="feature-index">03</span>
+              </div>
+              <h3>快捷键齐全</h3>
+              <p>+ / - 缩放，← / → 翻页，F 全屏，R 旋转，0 适应窗口，Esc 退出；操作跟手，不用点菜单。</p>
+            </article>
+
+            <article class="feature-card" data-reveal>
+              <div class="feature-top">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                </div>
+                <span class="feature-index">04</span>
+              </div>
+              <h3>轻量开箱即用</h3>
+              <p>约 15.8 MB，内置运行时；当前用户安装、无需管理员权限，顶栏「检查更新」可直接升级到新版本。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div><!-- /product-page viewer -->
+
+    <!-- ============================================================
+         AUDIO 产品页（音频播放器）
+         ============================================================ -->
+    <div class="product-page" data-product="audio">
+      <section class="hero" id="top-audio">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>NOVA AUDIO · v1.0.0 · Windows x64</div>
+            <h1>每一段旋律，<br><span class="grad">安静陪伴。</span></h1>
+            <p class="hero-sub">
+              <strong>NOVA AUDIO</strong> 是纯本地的 Windows 音频播放器：支持 mp3 / flac / m4a / aac / wav / ogg / wma / opus / ape；中间基线上下对称的四层分层曲线波纹，点按或拖动进度即可跳转；解码优先 LibVLC，缺少 VLC 运行时自动退回系统 MCI。无广告，软件内可检查更新。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#download">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+                下载 v1.0.0 安装包
+              </a>
+            </div>
+            <ul class="hero-meta">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+                Windows 10 / 11 · 64 位
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5M5 8v8l7 5 7-5V8"/></svg>
+                无需安装 VLC
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-3.5 7.7-8 9-4.5-1.3-8-4-8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg>
+                本地运行 · 无广告
+              </li>
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <div class="shot-frame">
+              <img src="assets/preview-idle.svg" width="920" height="620" alt="NOVA AUDIO 音频播放器界面示意：深蓝网格与等待打开音频的占位页">
+            </div>
+            <div class="float-chip chip-top" aria-hidden="true">
+              <span class="chip-k">四层对称波纹</span>
+              <span class="chip-v">点按拖动跳转</span>
+            </div>
+            <div class="float-chip chip-bottom" aria-hidden="true">
+              <span class="chip-k">双解码兜底</span>
+              <span class="chip-v">VLC → MCI</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section features">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div class="eyebrow">WHY NOVA AUDIO</div>
+            <h2 class="section-title">听歌，干净省心。</h2>
+            <p class="section-lead">只做本地播放：波形清晰、跳转跟手，不打扰、不联网打扰。</p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card" data-reveal>
+              <div class="feature-top">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12c2-3 4-3 8 0s6 3 8 0M4 17c2-3 4-3 8 0s6 3 8 0"/></svg>
+                </div>
+                <span class="feature-index">01</span>
+              </div>
+              <h3>对称分层波纹</h3>
+              <p>中间基线上下对称的四层曲线波纹（0.3 / 0.55 / 0.8 / 1.0），像网状声波，比竖条更直观耐看。</p>
+            </article>
+
+            <article class="feature-card" data-reveal>
+              <div class="feature-top">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><circle cx="12" cy="12" r="3"/></svg>
+                </div>
+                <span class="feature-index">02</span>
+              </div>
+              <h3>点按拖动跳转</h3>
+              <p>点按波纹位置或按住拖动即可跳到对应进度，定位歌曲片段跟手不费力。</p>
+            </article>
+
+            <article class="feature-card" data-reveal>
+              <div class="feature-top">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+                </div>
+                <span class="feature-index">03</span>
+              </div>
+              <h3>常见格式覆盖</h3>
+              <p>mp3 / flac / m4a / aac / wav / ogg / wma / opus / ape，常见本地音频格式都能直接打开。</p>
+            </article>
+
+            <article class="feature-card" data-reveal>
+              <div class="feature-top">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7v10l-8 4-8-4V7Z"/><path d="m9.5 9 5 3-5 3Z"/></svg>
+                </div>
+                <span class="feature-index">04</span>
+              </div>
+              <h3>双解码兜底</h3>
+              <p>解码优先 LibVLC，缺少 VLC 运行时自动退回系统 MCI；安装包不内嵌 VLC 运行时，体积更轻。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div><!-- /product-page audio -->
+    <!-- ============================================================
+         下载
+         ============================================================ -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">DOWNLOAD · NOVA 家族</div>
+          <h2 class="section-title">视频、图片、音频，三件套，各自独立。</h2>
+          <p class="section-lead">NOVA 家族是三个互不捆绑的纯本地 Windows 工具：NOVA PLAYER 管视频、NOVA VIEWER 管图片、NOVA AUDIO 管音频。各自独立安装包、独立更新入口，按需下载即可。</p>
+        </div>
+        <div class="products">
+        <div class="product-panel active" id="panel-player" data-reveal>
+        <div class="download-card" data-reveal>
+          <div class="download-main">
+            <div class="eyebrow">DOWNLOAD · NOVA PLAYER · v1.3.0 · 当前最新</div>
+            <h2 class="section-title">把 NOVA PLAYER 装进电脑。</h2>
+            <p class="section-lead">一个安装包，自带全部运行时。从 v1.2.2 开始支持软件内检查更新、静默覆盖安装；v1.3.0 把多窗口、托盘、迷你模式和版本回退一并补齐，后续版本不用再卸载重装。</p>
+
+            <div class="dl-meta">
+              <div class="dl-meta-item">
+                <span>安装包</span>
+                <strong><code>NOVA_Player_Setup_1.3.0.exe</code></strong>
+              </div>
+              <div class="dl-meta-item">
+                <span>版本与大小</span>
+                <strong>v1.3.0 · 约 45.5 MB</strong>
+              </div>
+              <div class="dl-meta-item">
+                <span>系统要求</span>
+                <strong>Windows 10 / 11 · 64 位</strong>
+              </div>
+              <div class="dl-meta-item">
+                <span>安装方式</span>
+                <strong>当前用户安装 · 无需管理员权限</strong>
+              </div>
+            </div>
+
+            <div class="sha-box">
+              <span class="sha-label">SHA-256</span>
+              <span class="sha-value" id="shaValue">970965170C80931D5BFB7B7D3E49AC9D2C0FC63BB4FBD0E2D709A397366F4C38</span>
+              <button class="copy-btn" id="copySha" type="button" aria-label="复制安装包 SHA-256">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span id="copyShaText">复制</span>
+              </button>
+            </div>
+
+            <div class="download-actions">
+              <a class="btn btn-primary" href="installers/NOVA_Player_Setup_1.3.0.exe" download="NOVA_Player_Setup_1.3.0.exe">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+                下载 v1.3.0 安装包
+              </a>
+              <a class="btn btn-ghost" href="#history">查看历史安装包 ↓</a>
+              <a class="btn btn-ghost" href="https://github.com/MIOP167/NOVA-Player" target="_blank" rel="noopener noreferrer">
+                查看源码仓库 ↗
+              </a>
+            </div>
+            <p class="note-box" style="margin: 16px 0 0; padding: 10px 13px;">点击按钮直接从官网下载最新版安装包，不会跳转到其他网站或打开新的页面。v1.2.1 及更早版本没有更新模块，需要最后手动安装一次 v1.2.2 或直接安装最新版 v1.3.0；之后的新版本都可以在软件内「设置 → 软件更新」直接升级。想回退旧版本可查看下方 <a href="#history" style="color: var(--cyan);">历史安装包</a>。</p>
+          </div>
+
+          <aside class="download-side">
+            <h3>安装步骤</h3>
+            <ol class="steps">
+              <li><strong>运行安装包</strong>双击 <code>NOVA_Player_Setup_1.3.0.exe</code>，已有旧版可直接覆盖安装，无需先卸载。</li>
+              <li><strong>选择语言</strong>选择「简体中文」或「English」。</li>
+              <li><strong>点击安装</strong>等待约半分钟，完成后可直接启动；配置与播放记忆会保留。</li>
+              <li><strong>以后升级</strong>软件启动时自动检查新版本，弹窗点「立即更新」即可，不需再手动下载安装。</li>
+            </ol>
+            <div class="note-box">
+              <strong>关于 SmartScreen：</strong>安装包未购买代码签名证书，Windows 可能提示「未知发布者」。点击「更多信息 → 仍要运行」即可。
+            </div>
+          </aside>
+        </div>
+
+        </div><!-- /panel-player -->
+
+        <!-- ② 图片查看器 NOVA VIEWER -->
+        <div class="product-panel" id="panel-viewer" data-reveal>
+        <div class="download-card" data-reveal>
+          <div class="download-main">
+            <div class="eyebrow">DOWNLOAD · NOVA VIEWER · v1.0.0 · 当前最新</div>
+            <h2 class="section-title">把 NOVA VIEWER 装进电脑。</h2>
+            <p class="section-lead">纯本地图片查看器，支持 jpg / jpeg / png / bmp / gif / webp / tif / tiff / ico；可拖入图片文件或整个文件夹左右翻页，滚轮最大 32 倍放大到像素级，支持全屏、旋转与适应窗口；软件内可检查更新，无广告，除更新外不联网。</p>
+
+            <div class="dl-meta">
+              <div class="dl-meta-item">
+                <span>安装包</span>
+                <strong><code>NOVA_Viewer_Setup_1.0.0.exe</code></strong>
+              </div>
+              <div class="dl-meta-item">
+                <span>版本与大小</span>
+                <strong>v1.0.0 · 约 15.8 MB</strong>
+              </div>
+              <div class="dl-meta-item">
+                <span>系统要求</span>
+                <strong>Windows 10 / 11 · 64 位</strong>
+              </div>
+              <div class="dl-meta-item">
+                <span>安装方式</span>
+                <strong>当前用户安装 · 无需管理员权限</strong>
+              </div>
+            </div>
+
+            <div class="sha-box">
+              <span class="sha-label">SHA-256</span>
+              <span class="sha-value">091CD531D2F39FD5CE9E00C82DEDC25DF945A8ACEA8D9915210E937E07FB3276</span>
+              <button class="copy-btn" type="button" aria-label="复制安装包 SHA-256">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>复制</span>
+              </button>
+            </div>
+
+            <div class="download-actions">
+              <a class="btn btn-primary" href="installers/NOVA_Viewer_Setup_1.0.0.exe" download="NOVA_Viewer_Setup_1.0.0.exe">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+                下载 v1.0.0 安装包
+              </a>
+            </div>
+            <p class="note-box" style="margin: 16px 0 0; padding: 10px 13px;">点击按钮直接从官网下载，不会跳转或打开新页面；以后可在软件顶栏「检查更新」直接升级，无需再手动下载安装。</p>
+          </div>
+
+          <aside class="download-side">
+            <h3>安装步骤</h3>
+            <ol class="steps">
+              <li><strong>运行安装包</strong>双击 <code>NOVA_Viewer_Setup_1.0.0.exe</code>，无需先卸载其他软件。</li>
+              <li><strong>选择语言</strong>选择「简体中文」或「English」。</li>
+              <li><strong>点击安装</strong>等待片刻，完成后可直接启动。</li>
+              <li><strong>以后升级</strong>顶栏「检查更新」，有新版按提示更新即可。</li>
+            </ol>
+            <div class="note-box">
+              <strong>关于 SmartScreen：</strong>安装包未购买代码签名证书，Windows 可能提示「未知发布者」。点击「更多信息 → 仍要运行」即可。
+            </div>
+          </aside>
+        </div>
+
+        </div><!-- /panel-viewer -->
+
+        <!-- ③ 音频播放器 NOVA AUDIO -->
+        <div class="product-panel" id="panel-audio" data-reveal>
+        <div class="download-card" data-reveal>
+          <div class="download-main">
+            <div class="eyebrow">DOWNLOAD · NOVA AUDIO · v1.0.0 · 当前最新</div>
+            <h2 class="section-title">把 NOVA AUDIO 装进电脑。</h2>
+            <p class="section-lead">纯本地音频播放器，支持 mp3 / flac / m4a / aac / wav / ogg / wma / opus / ape；中间基线上下对称的四层分层曲线波纹，点按或拖动进度即可跳转；解码优先 LibVLC，缺少 VLC 运行时自动退回系统 MCI；软件内可检查更新，无广告。</p>
+
+            <div class="dl-meta">
+              <div class="dl-meta-item">
+                <span>安装包</span>
+                <strong><code>NOVA_Audio_Setup_1.0.0.exe</code></strong>
+              </div>
+              <div class="dl-meta-item">
+                <span>版本与大小</span>
+                <strong>v1.0.0 · 约 12.7 MB</strong>
+              </div>
+              <div class="dl-meta-item">
+                <span>系统要求</span>
+                <strong>Windows 10 / 11 · 64 位</strong>
+              </div>
+              <div class="dl-meta-item">
+                <span>安装方式</span>
+                <strong>当前用户安装 · 无需管理员权限</strong>
+              </div>
+            </div>
+
+            <div class="sha-box">
+              <span class="sha-label">SHA-256</span>
+              <span class="sha-value">C8B4B64AFAB510FBA09D21580F32163F8D385E4C83E41272146E7C834111025F</span>
+              <button class="copy-btn" type="button" aria-label="复制安装包 SHA-256">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>复制</span>
+              </button>
+            </div>
+
+            <div class="download-actions">
+              <a class="btn btn-primary" href="installers/NOVA_Audio_Setup_1.0.0.exe" download="NOVA_Audio_Setup_1.0.0.exe">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+                下载 v1.0.0 安装包
+              </a>
+            </div>
+            <p class="note-box" style="margin: 16px 0 0; padding: 10px 13px;">点击按钮直接从官网下载，不会跳转或打开新页面；以后可在软件顶栏「检查更新」直接升级。清单暂无可更新版本时，会提示已是最新版。</p>
+          </div>
+
+          <aside class="download-side">
+            <h3>安装步骤</h3>
+            <ol class="steps">
+              <li><strong>运行安装包</strong>双击 <code>NOVA_Audio_Setup_1.0.0.exe</code>，无需先卸载其他软件。</li>
+              <li><strong>选择语言</strong>选择「简体中文」或「English」。</li>
+              <li><strong>点击安装</strong>等待片刻，完成后可直接启动。</li>
+              <li><strong>以后升级</strong>顶栏「检查更新」，有新版按提示更新即可。</li>
+            </ol>
+            <div class="note-box">
+              <strong>关于 SmartScreen：</strong>安装包未购买代码签名证书，Windows 可能提示「未知发布者」。点击「更多信息 → 仍要运行」即可。
+            </div>
+          </aside>
+        </div>
+        </div><!-- /panel-audio -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         问题反馈（三个产品共用）
          ============================================================ -->
     <section class="section" id="feedback" style="padding-top: 36px;">
       <div class="container">
@@ -2170,49 +2448,6 @@
       </div>
     </section>
 
-    <!-- ============================================================
-         开源与技术栈
-         ============================================================ -->
-    <section class="section" id="source" style="padding-top: 36px;">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div class="eyebrow">OPEN SOURCE</div>
-          <h2 class="section-title">开源，透明，继续进化。</h2>
-          <p class="section-lead">界面与逻辑都在一个单人能读懂的 Python 文件里，配套一键 Windows 打包脚本。</p>
-        </div>
-
-        <div class="source-grid">
-          <div class="source-card" data-reveal>
-            <h3>技术栈</h3>
-            <div class="tag-list" style="margin-bottom: 16px;">
-              <span class="tag">Python 3.12</span><span class="tag">Tkinter + Canvas</span><span class="tag">LibVLC 3.0.21</span><span class="tag">python-vlc 3.0.21203</span><span class="tag">PyInstaller 6.22</span><span class="tag">Inno Setup 6</span>
-            </div>
-            <p>v1.3.0 使用真实 LibVLC 3.0.21 验证了单线程播放控制、多窗口并行播放、中文 + 空格路径播放、外挂字幕与界面流畅度；同时延续了 PyInstaller 打包、Inno Setup 静默安装与应用内更新覆盖测试（下载校验、静默覆盖、自动重启、配置保留），并实测 1.2.3 → 1.3.0 应用内升级全链路。</p>
-          </div>
-
-          <div class="source-card" data-reveal>
-            <h3>接下来</h3>
-            <ul class="roadmap">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>字幕样式自定义（字体、大小、位置、描边）</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>硬件解码切换免重启生效，以及更多解码兼容性选项</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>托盘 / 迷你模式与窗口置顶</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span>画中画与浅色主题</span></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="cta-band" data-reveal>
-          <div>
-            <h2>准备好换掉自带播放器了吗？</h2>
-            <p>Windows 10 / 11 64 位 · 约 45.5 MB · 免装 Python 与 VLC</p>
-          </div>
-          <div class="cta-actions">
-            <a class="btn btn-primary" href="#download">下载 v1.3.0</a>
-            <a class="btn btn-ghost" href="https://github.com/MIOP167/NOVA-Player" target="_blank" rel="noopener noreferrer">在 GitHub 查看源码 ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- ============================================================
@@ -2319,6 +2554,13 @@
           t.classList.toggle('active', on);
           t.setAttribute('aria-selected', on ? 'true' : 'false');
         });
+        // 整页切换：对应产品页显示，其余产品页隐藏
+        const product = tab.dataset.panel.replace('panel-', '');
+        document.querySelectorAll('.product-page').forEach((pg) => {
+          pg.classList.toggle('active', pg.dataset.product === product);
+        });
+        document.querySelectorAll('.product-page.active [data-reveal]').forEach((el) => el.classList.add('in'));
+        // 下载区卡片同步切换
         panels.forEach((p) => {
           const on = p.id === tab.dataset.panel;
           p.classList.toggle('active', on);
@@ -2326,6 +2568,7 @@
         });
         if (headerBtn && btnLabels[tab.dataset.panel]) headerBtn.textContent = btnLabels[tab.dataset.panel];
         moveIndicator(tab);
+        window.scrollTo({ top: 0, behavior: 'auto' });
       };
       tabs.forEach((tab) => tab.addEventListener('click', () => setActiveTab(tab)));
       window.addEventListener('resize', () => {
