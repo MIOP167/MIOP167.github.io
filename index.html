@@ -612,44 +612,44 @@
 
     .products { display: block; }
 
-    /* 产品切换页签 */
-    .tabs {
+    /* 顶栏产品切换页签（含滑动光块） */
+    .product-switch {
       position: relative;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-      margin: 0 0 28px;
-      padding: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin: 0 auto;
+      padding: 4px;
       border: 1px solid var(--line);
-      border-radius: 18px;
+      border-radius: 13px;
       background: rgba(5, 14, 26, 0.6);
     }
-    .tab {
+    .pstab {
       position: relative;
       z-index: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      padding: 13px 10px;
+      gap: 1px;
+      padding: 7px 18px;
       border: 0;
-      border-radius: 13px;
+      border-radius: 10px;
       background: transparent;
       color: var(--muted);
       cursor: pointer;
       font-family: var(--font-display);
       transition: color 0.2s;
     }
-    .tab .tab-name { font-size: 15px; font-weight: 600; letter-spacing: 0.02em; }
-    .tab .tab-sub { font-size: 11.5px; color: var(--muted-2); }
-    .tab:hover { color: #d8eef7; }
-    .tab.active { color: var(--cyan-bright); }
-    .tab.active .tab-sub { color: var(--cyan); }
-    .tab-indicator {
+    .pstab .ps-name { font-size: 13px; font-weight: 600; letter-spacing: 0.05em; }
+    .pstab .ps-sub { font-size: 10px; color: var(--muted-2); letter-spacing: 0.02em; }
+    .pstab:hover { color: #d8eef7; }
+    .pstab.active { color: var(--cyan-bright); }
+    .pstab.active .ps-sub { color: var(--cyan); }
+    .ps-indicator {
       position: absolute;
-      top: 6px;
-      bottom: 6px;
-      border-radius: 13px;
+      top: 4px;
+      bottom: 4px;
+      border-radius: 10px;
       background: linear-gradient(145deg, rgba(67, 230, 242, 0.16), rgba(43, 140, 255, 0.12));
       border: 1px solid rgba(67, 230, 242, 0.32);
       box-shadow: 0 0 24px -8px rgba(67, 230, 242, 0.55);
@@ -1192,9 +1192,15 @@
     }
 
     @media (max-width: 640px) {
-      .tab .tab-name { font-size: 13px; }
-      .tab .tab-sub { font-size: 10.5px; }
-      .tab { padding: 10px 6px; }
+      .pstab { padding: 6px 10px; }
+      .pstab .ps-name { font-size: 12px; letter-spacing: 0.03em; }
+      .pstab .ps-sub { display: none; }
+    }
+
+    @media (max-width: 420px) {
+      .brand-text { font-size: 14px; }
+      .pstab { padding: 6px 8px; }
+      .pstab .ps-name { font-size: 11.5px; }
     }
 
     @media (max-width: 860px) {
@@ -1289,7 +1295,7 @@
        ============================================================ -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="NOVA PLAYER 首页">
+      <a class="brand" href="#top" aria-label="NOVA 家族首页">
         <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
           <defs>
             <linearGradient id="brandCy" x1="0" y1="0" x2="1" y2="1">
@@ -1300,24 +1306,27 @@
           <path d="M32 9 52 20.5v23L32 55 12 43.5v-23Z" fill="none" stroke="url(#brandCy)" stroke-width="3.2" stroke-linejoin="round"/>
           <path d="M26.5 22.5 43 32 26.5 41.5Z" fill="#86f5ff"/>
         </svg>
-        <span class="brand-text">NOVA <em>PLAYER</em></span>
+        <span class="brand-text">NOVA <em>家族</em></span>
       </a>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#features">特性</a></li>
-        <li><a href="#showcase">界面</a></li>
-        <li><a href="#download">下载</a></li>
-        <li><a href="#history">历史安装包</a></li>
-        <li><a href="#faq">常见问题</a></li>
-        <li><a href="#feedback">问题反馈</a></li>
-        <li><a href="https://github.com/MIOP167/NOVA-Player" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
-      </ul>
+      <nav class="product-switch" id="productTabs" role="tablist" aria-label="选择产品">
+        <button type="button" class="pstab active" role="tab" aria-selected="true" data-panel="panel-player">
+          <span class="ps-name">PLAYER</span>
+          <span class="ps-sub">视频播放器</span>
+        </button>
+        <button type="button" class="pstab" role="tab" aria-selected="false" data-panel="panel-viewer">
+          <span class="ps-name">VIEWER</span>
+          <span class="ps-sub">图片查看器</span>
+        </button>
+        <button type="button" class="pstab" role="tab" aria-selected="false" data-panel="panel-audio">
+          <span class="ps-name">AUDIO</span>
+          <span class="ps-sub">音频播放器</span>
+        </button>
+        <span class="ps-indicator" id="tabIndicator" aria-hidden="true"></span>
+      </nav>
 
       <div class="nav-actions">
-        <a class="btn btn-primary btn-sm" href="#download">下载 v1.3.0</a>
-        <button class="nav-toggle" id="navToggle" type="button" aria-label="打开菜单" aria-controls="navLinks" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
+        <a class="btn btn-primary btn-sm" id="headerDownloadBtn" href="#download">下载 v1.3.0</a>
       </div>
     </div>
   </header>
@@ -1522,22 +1531,6 @@
           <h2 class="section-title">视频、图片、音频，三件套，各自独立。</h2>
           <p class="section-lead">NOVA 家族是三个互不捆绑的纯本地 Windows 工具：NOVA PLAYER 管视频、NOVA VIEWER 管图片、NOVA AUDIO 管音频。各自独立安装包、独立更新入口，按需下载即可。</p>
         </div>
-        <div class="tabs" id="productTabs" role="tablist" aria-label="选择产品">
-          <button type="button" class="tab active" role="tab" aria-selected="true" data-panel="panel-player">
-            <span class="tab-name">NOVA PLAYER</span>
-            <span class="tab-sub">视频播放器</span>
-          </button>
-          <button type="button" class="tab" role="tab" aria-selected="false" data-panel="panel-viewer">
-            <span class="tab-name">NOVA VIEWER</span>
-            <span class="tab-sub">图片查看器</span>
-          </button>
-          <button type="button" class="tab" role="tab" aria-selected="false" data-panel="panel-audio">
-            <span class="tab-name">NOVA AUDIO</span>
-            <span class="tab-sub">音频播放器</span>
-          </button>
-          <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
-        </div>
-
         <div class="products">
         <div class="product-panel active" id="panel-player" data-reveal>
         <div class="download-card" data-reveal>
@@ -2289,27 +2282,6 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 
-      /* 移动端菜单 */
-      const navToggle = document.getElementById('navToggle');
-      const navLinks = document.getElementById('navLinks');
-      const closeMenu = () => {
-        navLinks.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-        navToggle.setAttribute('aria-label', '打开菜单');
-      };
-      navToggle.addEventListener('click', () => {
-        const isOpen = navLinks.classList.toggle('open');
-        navToggle.setAttribute('aria-expanded', String(isOpen));
-        navToggle.setAttribute('aria-label', isOpen ? '关闭菜单' : '打开菜单');
-      });
-      navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
-      document.addEventListener('click', (event) => {
-        if (!navLinks.contains(event.target) && !navToggle.contains(event.target)) closeMenu();
-      });
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') closeMenu();
-      });
-
       /* 滚动渐入 */
       const revealItems = document.querySelectorAll('[data-reveal]');
       if ('IntersectionObserver' in window) {
@@ -2326,10 +2298,16 @@
         revealItems.forEach((item) => item.classList.add('in'));
       }
 
-      /* 产品页签切换 + 滑动光块 */
-      const tabs = Array.from(document.querySelectorAll('#productTabs .tab'));
+      /* 顶栏产品页签切换 + 滑动光块 */
+      const tabs = Array.from(document.querySelectorAll('#productTabs .pstab'));
       const panels = Array.from(document.querySelectorAll('.product-panel'));
       const indicator = document.getElementById('tabIndicator');
+      const headerBtn = document.getElementById('headerDownloadBtn');
+      const btnLabels = {
+        'panel-player': '下载 v1.3.0',
+        'panel-viewer': '下载 v1.0.0',
+        'panel-audio': '下载 v1.0.0'
+      };
       const moveIndicator = (tab) => {
         if (!indicator || !tab) return;
         indicator.style.left = tab.offsetLeft + 'px';
@@ -2346,11 +2324,12 @@
           p.classList.toggle('active', on);
           if (on) p.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('in'));
         });
+        if (headerBtn && btnLabels[tab.dataset.panel]) headerBtn.textContent = btnLabels[tab.dataset.panel];
         moveIndicator(tab);
       };
       tabs.forEach((tab) => tab.addEventListener('click', () => setActiveTab(tab)));
       window.addEventListener('resize', () => {
-        const activeTab = document.querySelector('#productTabs .tab.active');
+        const activeTab = document.querySelector('#productTabs .pstab.active');
         if (activeTab) moveIndicator(activeTab);
       });
       if (tabs[0]) moveIndicator(tabs[0]);
