@@ -1,0 +1,64 @@
+name: Import NOVA Player v1.3.0
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-1.3.0.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download installer package
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/import/extract
+          curl -fL --retry 3 --retry-delay 2 -o /tmp/import/pkg.zip https://litter.catbox.moe/ve89pf.zip
+
+      - name: Verify installer size and SHA-256
+        run: |
+          set -euo pipefail
+          unzip -o /tmp/import/pkg.zip -d /tmp/import/extract
+          EXE=$(find /tmp/import/extract -type f -name '*.exe' | head -n1)
+          test -n "$EXE"
+          SIZE=$(stat -c%s "$EXE")
+          SHA=$(sha256sum "$EXE" | cut -d' ' -f1)
+          echo "exe=$EXE size=$SIZE sha=$SHA"
+          test "$SIZE" = "47691622"
+          test "$SHA" = "3702bf7f09cd07668a324130ffd42147219af8a817fd43e9ff1314ce25445896"
+
+      - name: Download site files
+        run: |
+          set -euo pipefail
+          mkdir -p updates
+          curl -fL --retry 3 -o index.html https://litter.catbox.moe/q7ifg6.html
+          curl -fL --retry 3 -o updates/latest.json https://litter.catbox.moe/u056at.json
+
+      - name: Place installer
+        run: |
+          set -euo pipefail
+          EXE=$(find /tmp/import/extract -type f -name '*.exe' | head -n1)
+          mkdir -p installers
+          cp "$EXE" "installers/NOVA_Player_Setup_1.3.0.exe"
+
+      - name: Commit release
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add installers/NOVA_Player_Setup_1.3.0.exe index.html updates/latest.json
+          git commit -m "release: NOVA PLAYER v1.3.0 元旦版（安装包 + 官网页面 + 更新清单）"
+          git push
+
+      - name: Self cleanup
+        run: |
+          set -euo pipefail
+          git rm -f .github/workflows/import-1.3.0.yml
+          git commit -m "chore: 移除 v1.3.0 一次性导入工作流"
+          git push
