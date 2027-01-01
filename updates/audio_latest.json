@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "installer_url": "https://miop167.github.io/installers/NOVA_Audio_Setup_1.0.0.exe",
+  "sha256": "c8b4b64afab510fba09d21580f32163f8d385e4c83e41272146e7c834111025f",
+  "size": 13359980,
+  "notes": "1. 本地音频播放器，支持 mp3/flac/m4a/aac/wav/ogg/wma/opus/ape\n2. 中间基线上下对称的四层分层曲线波纹（层级 0.3/0.55/0.8/1.0），点按或拖动进度跳转\n3. 解码优先 LibVLC，缺少 VLC 运行时自动退回系统 MCI；安装包不内嵌 VLC\n4. 顶栏「检查更新」应用内更新；清单暂无可更新版本时提示已是最新版",
+  "published_at": "2027-01-01",
+  "force": false
+}
