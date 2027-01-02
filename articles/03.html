@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA 家族安装、升级与上手指南 | NOVA 官网</title>
+  <meta name="description" content="如何下载、安装和升级 NOVA PLAYER / NOVA VIEWER / NOVA AUDIO：系统要求、安装步骤、软件内更新、SmartScreen 提示与问题反馈。">
+  <meta name="keywords" content="NOVA 安装教程,NOVA 更新,本地播放器安装,Windows 软件安装,SmartScreen,NOVA PLAYER,NOVA VIEWER,NOVA AUDIO">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#050b14">
+  <link rel="canonical" href="https://miop167.github.io/articles/03.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NOVA">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="NOVA 家族安装、升级与上手指南">
+  <meta property="og:description" content="从下载、安装到软件内更新，以及常见提示和反馈方式。">
+  <meta property="og:url" content="https://miop167.github.io/articles/03.html">
+  <meta property="og:image" content="https://miop167.github.io/assets/preview-playing.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "NOVA 家族安装、升级与上手指南",
+    "description": "NOVA PLAYER / VIEWER / AUDIO 的下载、安装、升级与常见问题说明。",
+    "author": { "@type": "Organization", "name": "MIOP167" },
+    "datePublished": "2027-01-02",
+    "url": "https://miop167.github.io/articles/03.html",
+    "image": "https://miop167.github.io/assets/preview-playing.svg"
+  }
+  </script>
+  <style>
+    :root{--bg:#040a13;--bg-soft:#06101d;--cyan:#43e6f2;--cyan-bright:#86f5ff;--text:#e9f6ff;--muted:#86a6b8;--line:#123247;}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.8;}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 22px 64px;}
+  .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:32px;}
+  .brand{font-weight:700;letter-spacing:2px;color:var(--text);text-decoration:none;}
+  .brand em{font-style:normal;color:var(--cyan);}
+  a{color:var(--cyan-bright);}
+  h1{font-size:28px;line-height:1.4;margin-bottom:18px;}
+  h2{font-size:19px;margin:30px 0 12px;color:var(--cyan-bright);}
+  p,li{color:var(--text);}
+  ol,ul{padding-left:22px;}
+  li{margin:8px 0;}
+  blockquote{color:var(--muted);border-left:3px solid var(--cyan);padding-left:14px;margin:16px 0 24px;font-size:14px;}
+  .nav{display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;}
+  code{color:var(--cyan-bright);}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="/">NOVA <em>家族</em></a>
+      <a href="/">返回官网首页</a>
+    </div>
+    <h1>NOVA 家族安装、升级与上手指南</h1>
+    <blockquote>官网：https://miop167.github.io/ ｜ 源码：https://github.com/MIOP167/NOVA-Player</blockquote>
+    <p>这篇指南说明如何下载、安装和升级 NOVA PLAYER / NOVA VIEWER / NOVA AUDIO，以及使用过程中几个常见问题的处理方式。</p>
+
+    <h2>一、准备工作</h2>
+    <ul>
+      <li>系统：Windows 10 / 11，64 位。</li>
+      <li>三个软件互不捆绑，按需下载即可，不用三个都装。</li>
+      <li>安装包自带 Python 与解码运行时，不需要另外安装 Python 或 VLC；NOVA AUDIO 在缺少 VLC 运行时会自动退回系统 MCI 播放。</li>
+    </ul>
+
+    <h2>二、下载安装</h2>
+    <ol>
+      <li>打开官网 https://miop167.github.io/ ，在顶部页签选择要安装的产品（PLAYER / VIEWER / AUDIO）。</li>
+      <li>进入下载区，点击对应安装包链接。下载直接在官网内完成，不会跳转到其他网站或打开新页面。</li>
+      <li>双击安装包，选择语言（简体中文或 English）。</li>
+      <li>按提示点击安装，等待片刻即可完成。安装为当前用户安装，不需要管理员权限。</li>
+    </ol>
+    <p>各产品当前版本：</p>
+    <ul>
+      <li>NOVA PLAYER v1.3.0（约 45.5 MB）</li>
+      <li>NOVA VIEWER v1.0.0（约 15.8 MB）</li>
+      <li>NOVA AUDIO v1.0.0（约 12.7 MB）</li>
+    </ul>
+
+    <h2>三、首次使用</h2>
+    <ul>
+      <li><strong>视频（PLAYER）</strong>：拖入视频，或在软件内选择本地文件；空闲时拖入直接播放，播放中再拖入会弹出选集页。支持外挂字幕自动匹配、多音轨切换和倍速。</li>
+      <li><strong>图片（VIEWER）</strong>：拖入图片文件或整个文件夹左右翻页；滚轮缩放，最大 32 倍到像素级；<code>F</code> 全屏，<code>R</code> 旋转，<code>0</code> 适应窗口。</li>
+      <li><strong>音乐（AUDIO）</strong>：点「添加音乐」或「添加文件夹」，拖入音频文件；点按或拖动波纹跳转进度，可切换循环模式和音量。</li>
+    </ul>
+
+    <h2>四、升级更新</h2>
+    <ul>
+      <li>新版可直接在软件内检查更新：PLAYER 在「设置 → 软件更新」，VIEWER / AUDIO 在顶栏「检查更新」。</li>
+      <li>发现新版本后，软件会展示版本号和安装包大小；确认后自动下载到本地，校验 SHA-256 一致后静默覆盖安装，并自动重启到新版。</li>
+      <li>升级过程不会清除配置、播放记忆和播放列表。</li>
+      <li>注意：v1.2.1 及更早版本需要最后手动覆盖安装一次，从之后的版本开始才能使用软件内原地更新。</li>
+    </ul>
+
+    <h2>五、常见提示</h2>
+    <ul>
+      <li><strong>SmartScreen 提示「未知发布者」</strong>：安装包尚未购买代码签名证书，Windows 可能弹出安全提示。点击「更多信息 → 仍要运行」即可继续。</li>
+      <li><strong>损坏或加密的文件打不开</strong>：DRM 加密、权限不足、编码不支持时，软件会给出具体错误占位说明，可对照提示排查。</li>
+      <li><strong>校验安装包</strong>：官网下载卡片上标注了各版本的 SHA-256，可在本地用哈希工具核对，确认安装包未被改动。</li>
+    </ul>
+
+    <h2>六、反馈问题</h2>
+    <p>使用中遇到播放异常、安装失败、字幕或音轨问题，或有功能建议，可在官网反馈表单填写提交，内容直接送达邮箱 3752365770@qq.com，网页内不会跳转。提交时写清版本、文件格式和具体现象，能帮助更快定位问题。</p>
+
+    <div class="nav">
+      <a href="/articles/02.html">← 上一篇：三件套功能一览</a>
+      <span></span>
+    </div>
+  </div>
+</body>
+</html>
