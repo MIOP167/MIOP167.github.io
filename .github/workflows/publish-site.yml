@@ -15,26 +15,28 @@ jobs:
         run: |
           set -euo pipefail
           curl -fsSL -o index.html.new https://paste.rs/bkhix
-  expected_size=145999
-  expected_sha=732487627F36DBB0C33B9DCC21CD52E42FC02933CA6F3616DA3518A70404EAAC
-  actual_size=$(stat -c%s index.html.new)
-  actual_sha=$(sha256sum index.html.new | awk '{print toupper($1)}')
-  echo "index size=$actual_size sha=$actual_sha"
-  [ "$actual_size" = "$expected_size" ] || { echo "index size mismatch"; exit 1; }
-  [ "$actual_sha" = "$expected_sha" ] || { echo "index sha mismatch"; exit 1; }
-  mv index.html.new index.html
+          expected_size=145999
+          expected_sha=732487627F36DBB0C33B9DCC21CD52E42FC02933CA6F3616DA3518A70404EAAC
+          actual_size=$(stat -c%s index.html.new)
+          actual_sha=$(sha256sum index.html.new | awk '{print toupper($1)}')
+          echo "index size=$actual_size sha=$actual_sha"
+          [ "$actual_size" = "$expected_size" ] || { echo "index size mismatch"; exit 1; }
+          [ "$actual_sha" = "$expected_sha" ] || { echo "index sha mismatch"; exit 1; }
+          mv index.html.new index.html
       - name: Download and verify screenshots
         run: |
           set -euo pipefail
           mkdir -p assets
-  curl -fsSL -o assets/preview-viewer.png https://paste.rs/U53g3
-  curl -fsSL -o assets/preview-audio.png https://paste.rs/Y3UQv
-  v_size=$(stat -c%s assets/preview-viewer.png); v_sha=$(sha256sum assets/preview-viewer.png | awk '{print toupper($1)}')
-  a_size=$(stat -c%s assets/preview-audio.png); a_sha=$(sha256sum assets/preview-audio.png | awk '{print toupper($1)}')
-  echo "viewer size=$v_size sha=$v_sha"
-  echo "audio size=$a_size sha=$a_sha"
-  [ "$v_size" = "29990" ] && [ "$v_sha" = "B16A6FA8D6FBA9ADBC1DCD492D0BAD69E71474E8FF71AA8D7A8A512EA6457538" ] || { echo "viewer mismatch"; exit 1; }
-  [ "$a_size" = "32645" ] && [ "$a_sha" = "429DC1713772419FDF8591600DF093A89132639E27B4C6D9CB5A5C55A60C816A" ] || { echo "audio mismatch"; exit 1; }
+          curl -fsSL -o assets/preview-viewer.png https://paste.rs/U53g3
+          curl -fsSL -o assets/preview-audio.png https://paste.rs/Y3UQv
+          v_size=$(stat -c%s assets/preview-viewer.png)
+          v_sha=$(sha256sum assets/preview-viewer.png | awk '{print toupper($1)}')
+          a_size=$(stat -c%s assets/preview-audio.png)
+          a_sha=$(sha256sum assets/preview-audio.png | awk '{print toupper($1)}')
+          echo "viewer size=$v_size sha=$v_sha"
+          echo "audio size=$a_size sha=$a_sha"
+          [ "$v_size" = "29990" ] && [ "$v_sha" = "B16A6FA8D6FBA9ADBC1DCD492D0BAD69E71474E8FF71AA8D7A8A512EA6457538" ] || { echo "viewer mismatch"; exit 1; }
+          [ "$a_size" = "32645" ] && [ "$a_sha" = "429DC1713772419FDF8591600DF093A89132639E27B4C6D9CB5A5C55A60C816A" ] || { echo "audio mismatch"; exit 1; }
       - name: Commit and self-delete workflow
         run: |
           set -euo pipefail
